@@ -1,0 +1,3752 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ─────────────────────────────────────────────────────────
+     Warm dark palette — Ember (orange primary, amber highlights)
+     ───────────────────────────────────────────────────────── */
+
+  /* Neutrals — warm-tinted, never cool blue */
+  --color-ink-950: 10 9 8;         /* #0A0908 base bg */
+  --color-ink-900: 20 16 13;       /* #14100D elevated */
+  --color-ink-800: 28 23 19;       /* #1C1713 card */
+  --color-ink-700: 40 33 28;       /* #28211C border-strong */
+  --color-ink-600: 60 50 42;       /* #3C322A */
+
+  /* Warm off-whites */
+  --color-cream-50: 250 245 238;   /* #FAF5EE primary text */
+  --color-cream-100: 245 240 235;  /* #F5F0EB */
+  --color-cream-200: 232 224 214;  /* #E8E0D6 */
+
+  /* Ember accent (orange primary) */
+  --color-ember-400: 255 143 92;   /* #FF8F5C light */
+  --color-ember-500: 255 107 53;   /* #FF6B35 primary */
+  --color-ember-600: 224 82 32;    /* #E05220 deep */
+
+  /* Amber warm secondary */
+  --color-amber-400: 250 189 108;  /* #FABD6C light */
+  --color-amber-500: 244 162 97;   /* #F4A261 primary */
+
+  /* Gold (used sparingly, replaces old teal for eyebrow/data highlights) */
+  --color-gold-500: 233 196 106;   /* #E9C46A */
+
+  /* Semantic tokens */
+  --color-bg: var(--color-ink-950);
+  --color-surface: var(--color-ink-900);
+  --color-surface-2: var(--color-ink-800);
+  --color-border: 245 240 235;     /* used with alpha */
+  --color-accent: var(--color-ember-500);
+  --color-accent-light: var(--color-ember-400);
+  --color-warm: var(--color-amber-500);
+  --color-gold: var(--color-gold-500);
+  --color-text-primary: var(--color-cream-50);
+  --color-text-secondary: 245 240 235;
+  --color-text-muted: 245 240 235;
+
+  /* Typography */
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.02em;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.12em;
+
+  /* Animation */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-swift: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Cursor spotlight position (updated by CursorSpotlight component) */
+  --cursor-x: 50vw;
+  --cursor-y: 50vh;
+
+  /* Theme-aware surface + text tokens — Dark is the default. Individual
+     components may still use hardcoded colors; these variables are the
+     baseline that the light theme swaps out. */
+  --bg-page: #0A0908;
+  --bg-page-gradient:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(255, 107, 53, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 85% 10%, rgba(244, 162, 97, 0.06) 0%, transparent 50%),
+    #0A0908;
+  --bg-panel: rgba(20, 16, 13, 0.70);
+  --bg-panel-strong: rgba(20, 16, 13, 0.92);
+  --border-glass: rgba(255, 240, 220, 0.08);
+  --border-glass-strong: rgba(255, 240, 220, 0.14);
+  --text-strong: rgba(250, 245, 238, 0.95);
+  --text-body: rgba(250, 245, 238, 0.72);
+  --text-muted: rgba(250, 245, 238, 0.45);
+  --highlight-top: rgba(255, 240, 220, 0.25);
+  --shadow-elev: 0 10px 40px -10px rgba(0, 0, 0, 0.6),
+                 inset 0 1px 0 0 rgba(255, 240, 220, 0.06);
+}
+
+/* ─────────────────────────────────────────────────────────
+   Light theme — warm cream + ember accents. Same ember/amber
+   palette works on both themes so accents remain consistent.
+   ───────────────────────────────────────────────────────── */
+[data-theme='light'] {
+  --bg-page: #FBF6EF;
+  /* Stronger ember washes at the corners so the cream background
+     actually reads as warm-lit rather than beige. */
+  --bg-page-gradient:
+    radial-gradient(ellipse 70% 55% at 12% 0%, rgba(255, 107, 53, 0.24) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 45% at 88% 8%, rgba(244, 162, 97, 0.20) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 45% at 50% 100%, rgba(255, 143, 92, 0.16) 0%, transparent 58%),
+    #FBF6EF;
+  --bg-panel: rgba(255, 251, 244, 0.75);
+  --bg-panel-strong: rgba(255, 253, 248, 0.95);
+  --card-surface: rgba(255, 251, 244, 0.85);
+  --card-surface-2: rgba(252, 247, 239, 0.92);
+  --border-glass: rgba(38, 26, 18, 0.10);
+  --border-glass-strong: rgba(38, 26, 18, 0.18);
+  --text-strong: rgba(26, 19, 14, 0.95);
+  --text-body: rgba(38, 26, 18, 0.72);
+  --text-muted: rgba(38, 26, 18, 0.48);
+  --text-faint: rgba(38, 26, 18, 0.32);
+  --highlight-top: rgba(255, 107, 53, 0.48);
+  --shadow-elev: 0 12px 42px -14px rgba(224, 82, 32, 0.34),
+                 inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+  --rail-track: rgba(38, 26, 18, 0.12);
+  --overlay-scrim: rgba(255, 253, 248, 0.55);
+  /* Site-wide ember glow envelope for cards — resting state. */
+  --card-ember-shadow: 0 6px 18px -8px rgba(224, 82, 32, 0.28),
+                       0 12px 32px -16px rgba(255, 107, 53, 0.22);
+}
+/* Dark theme (default) — same values as :root, scoped so they don't
+   override the [data-theme='light'] block above. This is required
+   because CSS custom property cascade is order-dependent when
+   specificity is equal. */
+html:not([data-theme='light']) {
+  --card-surface: rgba(28, 23, 19, 0.72);
+  --card-surface-2: rgba(20, 16, 13, 0.88);
+  --text-faint: rgba(250, 245, 238, 0.28);
+  --rail-track: rgba(255, 240, 220, 0.08);
+  --card-ember-shadow: 0 6px 20px -10px rgba(255, 107, 53, 0.35),
+                       0 14px 36px -18px rgba(224, 82, 32, 0.28);
+  --overlay-scrim: rgba(10, 9, 8, 0.55);
+}
+
+/* ─────────────────────────────────────────────────────────
+   Theme-aware SHIM — swaps the most common hardcoded Tailwind
+   utility classes to warm-dark equivalents in light mode. This
+   lets existing dark-themed components read correctly on light
+   backgrounds without touching every file. Inline `style={{}}`
+   colors still need per-component fixes.
+   ───────────────────────────────────────────────────────── */
+[data-theme='light'] .text-white\/95,
+[data-theme='light'] .text-white\/90,
+[data-theme='light'] .text-white\/85 {
+  color: var(--text-strong);
+}
+[data-theme='light'] .text-white\/80,
+[data-theme='light'] .text-white\/75,
+[data-theme='light'] .text-white\/70,
+[data-theme='light'] .text-white\/65,
+[data-theme='light'] .text-white\/60,
+[data-theme='light'] .text-white\/55 {
+  color: var(--text-body);
+}
+[data-theme='light'] .text-white\/50,
+[data-theme='light'] .text-white\/45,
+[data-theme='light'] .text-white\/40,
+[data-theme='light'] .text-white\/35 {
+  color: var(--text-muted);
+}
+[data-theme='light'] .text-white\/48,
+[data-theme='light'] .text-white\/32,
+[data-theme='light'] .text-white\/30,
+[data-theme='light'] .text-white\/28,
+[data-theme='light'] .text-white\/25,
+[data-theme='light'] .text-white\/20,
+[data-theme='light'] .text-white\/15,
+[data-theme='light'] .text-white\/\[0\.12\] {
+  color: var(--text-faint);
+}
+[data-theme='light'] .text-white\/65 { color: var(--text-body); }
+
+/* Border shims — semi-transparent whites become warm ink alphas */
+[data-theme='light'] .border-white\/\[0\.05\],
+[data-theme='light'] .border-white\/\[0\.06\],
+[data-theme='light'] .border-white\/\[0\.08\] {
+  border-color: var(--border-glass);
+}
+[data-theme='light'] .border-white\/\[0\.10\],
+[data-theme='light'] .border-white\/\[0\.12\],
+[data-theme='light'] .border-white\/\[0\.14\] {
+  border-color: var(--border-glass-strong);
+}
+[data-theme='light'] .divide-white\/\[0\.05\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-glass);
+}
+
+/* Subtle white washes → warm ink tints */
+[data-theme='light'] .bg-white\/\[0\.02\],
+[data-theme='light'] .bg-white\/\[0\.03\] {
+  background-color: rgba(38, 26, 18, 0.025);
+}
+[data-theme='light'] .bg-white\/\[0\.04\],
+[data-theme='light'] .bg-white\/\[0\.05\],
+[data-theme='light'] .bg-white\/\[0\.06\] {
+  background-color: rgba(38, 26, 18, 0.045);
+}
+
+/* Hover surface swaps */
+[data-theme='light'] .hover\:bg-white\/\[0\.02\]:hover,
+[data-theme='light'] .hover\:bg-white\/\[0\.03\]:hover,
+[data-theme='light'] .hover\:bg-white\/\[0\.05\]:hover {
+  background-color: rgba(38, 26, 18, 0.04);
+}
+
+/* Card backgrounds — the site frequently uses #14100D as elevated
+   dark surface. Retarget to the warm cream card in light mode. */
+[data-theme='light'] .bg-\[\#14100D\],
+[data-theme='light'] .bg-\[\#14100D\]\/60,
+[data-theme='light'] .bg-\[\#14100D\]\/70,
+[data-theme='light'] .bg-\[\#14100D\]\/80 {
+  background-color: var(--card-surface);
+}
+[data-theme='light'] .bg-\[\#14100D\]\/85,
+[data-theme='light'] .bg-\[\#14100D\]\/90,
+[data-theme='light'] .bg-\[\#14100D\]\/92,
+[data-theme='light'] .bg-\[\#14100D\]\/95 {
+  background-color: var(--card-surface-2);
+}
+[data-theme='light'] .bg-\[\#1C1713\],
+[data-theme='light'] .bg-\[\#0A0908\] {
+  background-color: var(--card-surface);
+}
+[data-theme='light'] .bg-\[\#0A0908\]\/95 {
+  background-color: rgba(251, 246, 239, 0.96);
+}
+[data-theme='light'] .bg-\[\#050403\] {
+  background-color: #F3EBDE;
+}
+[data-theme='light'] .bg-white\/\[0\.07\],
+[data-theme='light'] .bg-white\/\[0\.08\] {
+  background-color: rgba(38, 26, 18, 0.05);
+}
+
+/* SVG neutral color shims — catches off-white strokes/fills in the
+   illustrations (all use rgba(250,245,238,X) or rgba(255,240,220,X))
+   and flips them to warm-dark ink in light theme so lines and text
+   remain readable on cream backgrounds. Ember/gold/amber colors are
+   NOT touched — they render well on both themes. */
+[data-theme='light'] svg [stroke^="rgba(255,240,220"],
+[data-theme='light'] svg [stroke^="rgba(255, 240, 220"] {
+  stroke: rgba(38, 26, 18, 0.18);
+}
+[data-theme='light'] svg [stroke^="rgba(250,245,238"],
+[data-theme='light'] svg [stroke^="rgba(250, 245, 238"] {
+  stroke: rgba(38, 26, 18, 0.45);
+}
+[data-theme='light'] svg [fill^="rgba(250,245,238"],
+[data-theme='light'] svg [fill^="rgba(250, 245, 238"] {
+  fill: rgba(38, 26, 18, 0.72);
+}
+[data-theme='light'] svg [fill^="rgba(255,240,220"],
+[data-theme='light'] svg [fill^="rgba(255, 240, 220"] {
+  fill: rgba(38, 26, 18, 0.32);
+}
+
+/* Named theme-swap utilities — components can opt-in with a class
+   when they need a specific dark surface to become a light one that
+   isn't covered by the shims above. */
+.themed-scrim-bottom {
+  background: linear-gradient(to bottom, transparent 0%, rgba(10, 9, 8, 0.6) 60%, #0A0908 100%);
+}
+[data-theme='light'] .themed-scrim-bottom {
+  background: linear-gradient(to bottom, transparent 0%, rgba(251, 246, 239, 0.55) 60%, #FBF6EF 100%);
+}
+.themed-stat-gradient {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(244, 162, 97, 0.8) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+[data-theme='light'] .themed-stat-gradient {
+  background: linear-gradient(180deg, rgba(26, 19, 14, 0.95) 0%, rgba(224, 82, 32, 0.9) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.themed-card-gradient {
+  background: linear-gradient(160deg, rgba(28, 23, 19, 0.92) 0%, rgba(20, 16, 13, 0.85) 100%);
+  /* Dark-mode ember lift — matches the light theme's warm shadow so
+     the focused card reads with equal presence on both themes. */
+  box-shadow:
+    0 24px 50px -18px rgba(255, 107, 53, 0.45),
+    0 44px 100px -30px rgba(255, 143, 92, 0.28),
+    inset 0 1px 0 0 rgba(255, 240, 220, 0.10) !important;
+  border-color: rgba(255, 143, 92, 0.22) !important;
+}
+[data-theme='light'] .themed-card-gradient {
+  background: linear-gradient(160deg, rgba(255, 253, 248, 0.98) 0%, rgba(247, 240, 230, 0.94) 100%);
+  border-color: rgba(255, 143, 92, 0.28) !important;
+  /* Amped ember drop so highlighted cards on the cream page feel as
+     lifted as on the dark theme. */
+  box-shadow:
+    0 20px 40px -18px rgba(224, 82, 32, 0.50),
+    0 36px 80px -28px rgba(255, 107, 53, 0.40),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1) !important;
+}
+.themed-rail-tip {
+  background: #FFFFFF;
+  box-shadow:
+    0 0 6px 1px rgba(255, 255, 255, 0.95),
+    0 0 16px 4px rgba(255, 220, 180, 0.55),
+    0 0 28px 10px rgba(255, 140, 60, 0.22);
+}
+[data-theme='light'] .themed-rail-tip {
+  background: #FF6B35;
+  box-shadow:
+    0 0 6px 1px rgba(255, 143, 92, 0.95),
+    0 0 16px 4px rgba(255, 107, 53, 0.6),
+    0 0 28px 10px rgba(233, 100, 40, 0.28);
+}
+
+/* Section borders */
+[data-theme='light'] .border-t.border-white\/\[0\.05\],
+[data-theme='light'] .border-b.border-white\/\[0\.05\] {
+  border-color: var(--border-glass);
+}
+
+/* Reusable component utility classes — prefer these in new code */
+.surface-card {
+  background: var(--card-surface);
+  border: 1px solid var(--border-glass);
+  border-radius: 1rem;
+}
+.surface-card-strong {
+  background: var(--card-surface-2);
+  border: 1px solid var(--border-glass-strong);
+  border-radius: 1rem;
+}
+.text-heading   { color: var(--text-strong); }
+.text-body-1    { color: var(--text-body); }
+.text-muted-1   { color: var(--text-muted); }
+.text-faint-1   { color: var(--text-faint); }
+.divider-warm {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-glass-strong), transparent);
+}
+
+/* ─────────────────────────────────────────────────────────
+   Illustration frame — deliberately keeps a warm-dark surface
+   in BOTH themes. Ember/amber/gold accents pop with contrast
+   only against a dark backing; on the cream light-theme page,
+   ember-on-cream reads as low-contrast. This class carves out
+   a "dark viewport" for the diagram so the illustration keeps
+   its intended vibrancy regardless of page theme.
+
+   Inside .illust-frame, the SVG off-white shim is reversed so
+   neutral lines/text stay light (their dark-theme values).
+   ───────────────────────────────────────────────────────── */
+.illust-frame {
+  background: linear-gradient(160deg, rgba(28, 22, 17, 0.85) 0%, rgba(20, 15, 11, 0.90) 100%);
+  border: 1px solid rgba(255, 143, 92, 0.18);
+  border-radius: 1rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* Dark-mode ember shadow matched to the light theme: layered warm
+     drop + broader ember bloom + hairline ember ring. Now ember reads
+     with the same presence on the dark bg as it does on cream. */
+  box-shadow:
+    0 22px 48px -18px rgba(255, 107, 53, 0.45),
+    0 44px 100px -28px rgba(255, 143, 92, 0.30),
+    0 0 0 1px rgba(255, 143, 92, 0.14),
+    inset 0 1px 0 0 rgba(255, 240, 220, 0.08);
+}
+[data-theme='light'] .illust-frame {
+  background: linear-gradient(160deg, #1A130E 0%, #241811 100%);
+  border-color: rgba(255, 143, 92, 0.28);
+  /* Beefed-up ember shadow so the frame reads as strongly on cream as
+     it does on dark. Layered: tight ember drop + broader ember glow +
+     ambient warm-dark drop for depth. */
+  box-shadow:
+    0 22px 44px -20px rgba(224, 82, 32, 0.55),
+    0 40px 90px -30px rgba(255, 107, 53, 0.45),
+    0 0 0 1px rgba(255, 143, 92, 0.22),
+    inset 0 1px 0 0 rgba(255, 240, 220, 0.10);
+}
+
+/* Reverse the global SVG neutral-color shim inside illustration
+   frames — off-whites keep their bright dark-theme rendering so
+   diagram text and grid lines remain readable on the dark backing. */
+[data-theme='light'] .illust-frame svg [stroke^="rgba(255,240,220"],
+[data-theme='light'] .illust-frame svg [stroke^="rgba(255, 240, 220"] {
+  stroke: rgba(255, 240, 220, 0.10);
+}
+[data-theme='light'] .illust-frame svg [stroke^="rgba(250,245,238"],
+[data-theme='light'] .illust-frame svg [stroke^="rgba(250, 245, 238"] {
+  stroke: rgba(250, 245, 238, 0.60);
+}
+[data-theme='light'] .illust-frame svg [fill^="rgba(250,245,238"],
+[data-theme='light'] .illust-frame svg [fill^="rgba(250, 245, 238"] {
+  fill: rgba(250, 245, 238, 0.75);
+}
+[data-theme='light'] .illust-frame svg [fill^="rgba(255,240,220"],
+[data-theme='light'] .illust-frame svg [fill^="rgba(255, 240, 220"] {
+  fill: rgba(255, 240, 220, 0.35);
+}
+
+/* Also reverse the Tailwind text/border shims for children inside
+   illustration frames — since the frame is dark, text should read
+   as light again. */
+[data-theme='light'] .illust-frame .text-white\/95,
+[data-theme='light'] .illust-frame .text-white\/90,
+[data-theme='light'] .illust-frame .text-white\/85 { color: rgba(250,245,238,0.95); }
+[data-theme='light'] .illust-frame .text-white\/80,
+[data-theme='light'] .illust-frame .text-white\/75,
+[data-theme='light'] .illust-frame .text-white\/70,
+[data-theme='light'] .illust-frame .text-white\/65,
+[data-theme='light'] .illust-frame .text-white\/60,
+[data-theme='light'] .illust-frame .text-white\/55 { color: rgba(250,245,238,0.72); }
+[data-theme='light'] .illust-frame .text-white\/50,
+[data-theme='light'] .illust-frame .text-white\/45,
+[data-theme='light'] .illust-frame .text-white\/40,
+[data-theme='light'] .illust-frame .text-white\/35 { color: rgba(250,245,238,0.45); }
+[data-theme='light'] .illust-frame .text-white\/32,
+[data-theme='light'] .illust-frame .text-white\/30,
+[data-theme='light'] .illust-frame .text-white\/28,
+[data-theme='light'] .illust-frame .text-white\/25,
+[data-theme='light'] .illust-frame .text-white\/20 { color: rgba(250,245,238,0.28); }
+[data-theme='light'] .illust-frame .border-white\/\[0\.05\],
+[data-theme='light'] .illust-frame .border-white\/\[0\.06\],
+[data-theme='light'] .illust-frame .border-white\/\[0\.08\] {
+  border-color: rgba(255,240,220,0.08);
+}
+[data-theme='light'] .illust-frame .bg-\[\#14100D\],
+[data-theme='light'] .illust-frame .bg-\[\#14100D\]\/60,
+[data-theme='light'] .illust-frame .bg-\[\#14100D\]\/70,
+[data-theme='light'] .illust-frame .bg-\[\#14100D\]\/80 {
+  background-color: rgba(20, 16, 13, 0.72);
+}
+
+/* Icon plate — square accent surface behind a small SVG glyph.
+   Keeps a warm-dark backing in BOTH themes so the ember/gold icon
+   inside always has enough contrast (same reasoning as .illust-frame).
+   Consumes a `--plate-accent` custom property from the JSX for its
+   border tint so each card can carry its own accent (ember/amber/gold). */
+.icon-plate {
+  background: linear-gradient(160deg, rgba(28, 22, 17, 0.85) 0%, rgba(20, 15, 11, 0.90) 100%);
+  border: 1px solid color-mix(in srgb, var(--plate-accent, #FF6B35) 32%, transparent);
+}
+[data-theme='light'] .icon-plate {
+  background: linear-gradient(160deg, #1A130E 0%, #241811 100%);
+  border-color: color-mix(in srgb, var(--plate-accent, #FF6B35) 45%, transparent);
+}
+
+/* Carousel prev/next control — theme-aware ember button */
+.carousel-nav {
+  color: var(--text-body);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.4),
+              inset 0 1px 0 0 var(--highlight-top);
+  transition: color 200ms var(--ease-out),
+              background-color 200ms var(--ease-out),
+              border-color 200ms var(--ease-out),
+              box-shadow 200ms var(--ease-out),
+              transform 200ms var(--ease-out);
+  cursor: pointer;
+}
+/* Hover styles gated to hover-capable pointers only. Touch devices
+   used to keep the ember state stuck after tap — and the mobile
+   inline chevrons additionally got shifted up by translateY(-50%),
+   which is only meaningful for the absolutely-positioned desktop
+   variant. Marker attribute data-floating="true" flags the desktop
+   chevrons that need the -50% recentre. */
+@media (hover: hover) {
+  .carousel-nav:hover {
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #FF6B35 0%, #FF8F5C 100%);
+    border-color: rgba(255, 143, 92, 0.5);
+    box-shadow: 0 10px 28px -8px rgba(255, 107, 53, 0.5),
+                inset 0 1px 0 0 rgba(255, 240, 220, 0.35);
+  }
+  .carousel-nav[data-floating='true']:hover { transform: translateY(-50%) scale(1.06); }
+  .carousel-nav:not([data-floating='true']):hover { transform: scale(1.06); }
+  [data-theme='light'] .carousel-nav:hover {
+    color: #FFFFFF;
+    box-shadow: 0 10px 28px -8px rgba(224, 82, 32, 0.45),
+                inset 0 1px 0 0 rgba(255, 240, 220, 0.35);
+  }
+}
+.carousel-nav[data-floating='true']:active { transform: translateY(-50%) scale(0.96); }
+.carousel-nav:not([data-floating='true']):active { transform: scale(0.96); }
+[data-theme='light'] .carousel-nav {
+  box-shadow: 0 6px 18px -8px rgba(120, 60, 20, 0.22),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Lenis smooth scroll compatibility */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+body {
+  background: var(--bg-page-gradient);
+  color: var(--text-strong);
+  font-family: var(--font-display), system-ui, sans-serif;
+  /* Mobile stays at 15px per user preference. Desktop bumps to 16px,
+     large screens 17px — reads more premium on wider viewports. */
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* clip (not hidden) — overflow-x: hidden establishes a new formatting
+     context that breaks sticky-position pins inside body (WhatWeDoStory
+     scrollytelling). overflow: clip prevents sideways scroll without
+     creating a scroll container. */
+  overflow-x: clip;
+  transition: background-color 400ms var(--ease-out), color 400ms var(--ease-out);
+}
+
+/* Bump content sizing at desktop breakpoints. Mobile is unchanged. */
+@media (min-width: 768px) {
+  body { font-size: 1.125rem; }
+  /* Site-wide small-text bump — most descriptions across pages
+     use inline Tailwind arbitrary sizes. Override at md+ so the
+     copy reads a touch larger on desktop without touching mobile.
+     Headings use clamp() and are unaffected. */
+  .text-\[12\.5px\]  { font-size: 14px; }
+  .text-\[13px\]     { font-size: 14.5px; }
+  .text-\[13\.5px\]  { font-size: 15.5px; }
+  .text-\[14px\]     { font-size: 16px; }
+  .text-\[14\.5px\]  { font-size: 16.5px; }
+  .text-\[15px\]     { font-size: 17.5px; }
+  .text-\[15\.5px\]  { font-size: 18px; }
+  .text-\[16px\]     { font-size: 18.5px; }
+  .text-\[17px\]     { font-size: 19.5px; }
+}
+@media (min-width: 1280px) {
+  body { font-size: 1.1875rem; }
+  .text-\[13\.5px\]  { font-size: 16.5px; }
+  .text-\[14px\]     { font-size: 17px; }
+  .text-\[14\.5px\]  { font-size: 17.5px; }
+  .text-\[15px\]     { font-size: 18px; }
+  .text-\[15\.5px\]  { font-size: 18.5px; }
+  .text-\[16px\]     { font-size: 19px; }
+  .text-\[17px\]     { font-size: 20px; }
+}
+
+/* Paragraph copy carries clear weight so long blocks read confidently
+   on the light backdrop. Sits between normal 400 and bold 700 — heavier
+   than before but not shouty. */
+main p, main li {
+  font-weight: 500;
+}
+
+/* Also clip at the root so absolutely-positioned decorative backdrops
+   (radial ambients, hero blob bleeds) cannot pop the viewport
+   horizontally on mobile. */
+html {
+  overflow-x: clip;
+}
+
+/* ─── Nav fade veil ────────────────────────────────────────────
+   A soft, edgeless gradient behind the floating pills. No hard
+   dividing line — just enough darkening (or warm-cream on light)
+   that background type ceases to fight the pill glass. Grows a bit
+   after scroll so the top strip feels seated once content is under
+   it. */
+.nav-veil {
+  height: 88px;
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 3, 2, 0.96) 0%,
+    rgba(6, 5, 4, 0.86) 32%,
+    rgba(10, 9, 8, 0.58) 62%,
+    rgba(10, 9, 8, 0.18) 86%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  transition: height 400ms var(--ease-out), opacity 400ms var(--ease-out);
+}
+.nav-veil--scrolled {
+  height: 104px;
+}
+/* Light mode: cream washes look soft-and-vague when they fade over
+   cream content. Anchor with a deeper warm-ember shadow so the pills
+   read as elevated rather than dissolved into the background. */
+[data-theme='light'] .nav-veil {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(80, 30, 10, 0.22) 0%,
+      rgba(80, 30, 10, 0.14) 38%,
+      rgba(80, 30, 10, 0.06) 72%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(251, 246, 239, 0.98) 0%,
+      rgba(251, 246, 239, 0.86) 34%,
+      rgba(251, 246, 239, 0.52) 66%,
+      rgba(251, 246, 239, 0.12) 90%,
+      transparent 100%
+    );
+}
+
+/* ─── Navigation pill surfaces (theme-aware) ───────────────── */
+.nav-pill {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.4),
+              inset 0 1px 0 0 var(--highlight-top);
+  transition: background-color 400ms var(--ease-out),
+              border-color 400ms var(--ease-out),
+              box-shadow 400ms var(--ease-out),
+              transform 400ms var(--ease-out);
+}
+.nav-pill-scrolled {
+  background: var(--bg-panel-strong);
+  box-shadow: var(--shadow-elev);
+  transform: scale(0.985);
+}
+[data-theme='light'] .nav-pill {
+  box-shadow: 0 10px 30px -14px rgba(120, 60, 20, 0.18),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+[data-theme='light'] .nav-pill-scrolled {
+  box-shadow: 0 14px 40px -16px rgba(120, 60, 20, 0.28),
+              inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+.nav-text-strong { color: var(--text-strong); }
+.nav-link {
+  color: var(--text-body);
+}
+.nav-link:hover {
+  color: var(--text-strong);
+  background: color-mix(in srgb, var(--text-strong) 8%, transparent);
+}
+.nav-icon-btn {
+  color: var(--text-body);
+}
+.nav-icon-btn:hover {
+  color: var(--text-strong);
+  background: color-mix(in srgb, var(--text-strong) 8%, transparent);
+}
+.mobile-overlay {
+  background: var(--bg-page);
+  color: var(--text-strong);
+}
+
+/* Paint-skipping utility — lets the browser skip layout + paint for
+   sections that are offscreen. `contain-intrinsic-size` gives it a
+   size hint so scroll position stays stable while offscreen sections
+   are collapsed. Apply to non-critical, below-fold sections.
+   `auto` means the browser remembers each element's real rendered
+   size after its first paint and reuses that going forward — fixes
+   the shift on every encounter after the first.
+   The flat 900px fallback here was measured off by 50-860px per
+   section (up to ~2x on some below 1024px, where content reflows
+   much taller) — the moment a section expanded from that placeholder
+   to its real height, content below it on the page would visibly
+   shift, which read as the scroll "jumping" right as that section
+   came into view. The op-size-* modifiers below give each section an
+   accurate starting guess instead of one shared number for six very
+   differently sized sections. */
+.optimize-paint {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 0 auto 900px;
+}
+/* Desktop (>=1024px) measured heights */
+.op-size-why { contain-intrinsic-size: auto 0 auto 1030px; }
+.op-size-ai { contain-intrinsic-size: auto 0 auto 1025px; }
+.op-size-industries { contain-intrinsic-size: auto 0 auto 955px; }
+.op-size-how { contain-intrinsic-size: auto 0 auto 760px; }
+.op-size-tech { contain-intrinsic-size: auto 0 auto 740px; }
+.op-size-cta { contain-intrinsic-size: auto 0 auto 895px; }
+/* Tablet (768-1023px) measured heights — a single "below 1024px"
+   bucket undershot/overshot badly here (e.g. HowWeWork: tablet 770px
+   vs mobile 1043px — a 273px spread), so tablet gets its own tier
+   rather than sharing mobile's numbers. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .op-size-why { contain-intrinsic-size: auto 0 auto 905px; }
+  .op-size-ai { contain-intrinsic-size: auto 0 auto 1560px; }
+  .op-size-industries { contain-intrinsic-size: auto 0 auto 1130px; }
+  .op-size-how { contain-intrinsic-size: auto 0 auto 775px; }
+  .op-size-tech { contain-intrinsic-size: auto 0 auto 935px; }
+  .op-size-cta { contain-intrinsic-size: auto 0 auto 790px; }
+}
+/* Mobile (<768px) measured heights */
+@media (max-width: 767px) {
+  .op-size-why { contain-intrinsic-size: auto 0 auto 900px; }
+  .op-size-ai { contain-intrinsic-size: auto 0 auto 1770px; }
+  .op-size-industries { contain-intrinsic-size: auto 0 auto 1235px; }
+  .op-size-how { contain-intrinsic-size: auto 0 auto 1050px; }
+  .op-size-tech { contain-intrinsic-size: auto 0 auto 1015px; }
+  .op-size-cta { contain-intrinsic-size: auto 0 auto 790px; }
+}
+
+/* Footer surface — dark warm in dark theme, subtle deeper-cream in
+   light theme so it reads as a distinct closing panel without going
+   near-black on a light page. Text/border shims apply globally so
+   the copy switches to warm-dark ink in light mode automatically. */
+.themed-footer {
+  /* Very subtle static ember warmth — just enough to hint at life
+     without turning the footer into a spotlight. */
+  background:
+    radial-gradient(ellipse 55% 50% at 12% 0%, rgba(255, 107, 53, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 40% at 88% 8%, rgba(244, 162, 97, 0.04) 0%, transparent 50%),
+    #050403;
+  color: var(--text-strong);
+}
+/* Footer stays a deep near-black on the LIGHT theme too. The rest of
+   the page is cream, but the footer reads as a closing "night panel."
+   The base .themed-footer already supplies the black + warm radial
+   ambient, so we only need to reverse the text/border shims here so
+   off-whites stay light on the black backing. */
+[data-theme='light'] .themed-footer {
+  color: rgba(250, 245, 238, 0.95);
+  border-top-color: rgba(255, 240, 220, 0.08);
+}
+[data-theme='light'] .themed-footer .text-white\/95,
+[data-theme='light'] .themed-footer .text-white\/90,
+[data-theme='light'] .themed-footer .text-white\/85 { color: rgba(250,245,238,0.95); }
+[data-theme='light'] .themed-footer .text-white\/80,
+[data-theme='light'] .themed-footer .text-white\/75,
+[data-theme='light'] .themed-footer .text-white\/70,
+[data-theme='light'] .themed-footer .text-white\/65,
+[data-theme='light'] .themed-footer .text-white\/60,
+[data-theme='light'] .themed-footer .text-white\/55 { color: rgba(250,245,238,0.72); }
+[data-theme='light'] .themed-footer .text-white\/50,
+[data-theme='light'] .themed-footer .text-white\/45,
+[data-theme='light'] .themed-footer .text-white\/40,
+[data-theme='light'] .themed-footer .text-white\/35 { color: rgba(250,245,238,0.45); }
+[data-theme='light'] .themed-footer .text-white\/32,
+[data-theme='light'] .themed-footer .text-white\/30,
+[data-theme='light'] .themed-footer .text-white\/28,
+[data-theme='light'] .themed-footer .text-white\/25,
+[data-theme='light'] .themed-footer .text-white\/20,
+[data-theme='light'] .themed-footer .text-white\/15,
+[data-theme='light'] .themed-footer .text-white\/\[0\.12\] { color: rgba(250,245,238,0.28); }
+[data-theme='light'] .themed-footer .border-white\/\[0\.05\],
+[data-theme='light'] .themed-footer .border-white\/\[0\.06\],
+[data-theme='light'] .themed-footer .border-white\/\[0\.08\] { border-color: rgba(255,240,220,0.08); }
+[data-theme='light'] .themed-footer .border-white\/\[0\.10\],
+[data-theme='light'] .themed-footer .border-white\/\[0\.12\],
+[data-theme='light'] .themed-footer .border-white\/\[0\.14\] { border-color: rgba(255,240,220,0.14); }
+[data-theme='light'] .themed-footer .bg-white\/\[0\.02\],
+[data-theme='light'] .themed-footer .bg-white\/\[0\.03\],
+[data-theme='light'] .themed-footer .bg-white\/\[0\.04\],
+[data-theme='light'] .themed-footer .bg-white\/\[0\.05\],
+[data-theme='light'] .themed-footer .bg-white\/\[0\.06\] { background-color: rgba(255,240,220,0.04); }
+/* Legacy: the themed-footer light-theme cascade used to drop the
+   last child (the watermark) to near-invisible cream. The watermark
+   now uses .footer-watermark with its own ember gradient, so this
+   rule is intentionally left out. */
+/* Footer cursor-following glow — tuned to feel like a torch beam in
+   a dark room. Wider radius, softer intensity, longer fall-off. The
+   effect should be a warm halo the eye follows, not a bright spot. */
+.footer-glow {
+  background: radial-gradient(
+    620px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 155, 100, 0.18) 0%,
+    rgba(255, 120, 70, 0.11) 22%,
+    rgba(255, 107, 53, 0.05) 48%,
+    transparent 78%
+  );
+  filter: blur(6px);
+}
+/* Footer stays black in both themes, so the same torch treatment
+   works on cream — normal blend so the warm light reads on top of
+   the dark footer. Slightly warmer stops for pigment on light. */
+[data-theme='light'] .footer-glow {
+  background: radial-gradient(
+    620px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 165, 110, 0.20) 0%,
+    rgba(255, 130, 80, 0.12) 22%,
+    rgba(240, 105, 55, 0.05) 48%,
+    transparent 78%
+  );
+  filter: blur(6px);
+  mix-blend-mode: normal;
+}
+
+/* ─── Group plate (Services page: Groups 02-05) ──────────────
+   Larger icon surface, uniform 80×80 across all four groups.
+   Ambient concentric ring breathes continuously so the icon
+   never feels static; on hover of the whole FadeIn wrapper
+   (`group/plate`) the plate lifts, glyph enlarges, and a
+   second ring expands outward. */
+.group-plate {
+  position: relative;
+  background: linear-gradient(160deg, rgba(28, 22, 17, 0.85) 0%, rgba(20, 15, 11, 0.90) 100%);
+  border: 1px solid color-mix(in srgb, var(--plate-accent, #FF6B35) 32%, transparent);
+  transition: transform 340ms var(--ease-out),
+              border-color 340ms var(--ease-out),
+              box-shadow 340ms var(--ease-out);
+}
+[data-theme='light'] .group-plate {
+  background: linear-gradient(160deg, #1A130E 0%, #241811 100%);
+  border-color: color-mix(in srgb, var(--plate-accent, #FF6B35) 45%, transparent);
+}
+.gp-glyph {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  transition: transform 340ms var(--ease-out);
+}
+.gp-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--plate-accent, #FF6B35) 55%, transparent);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: gp-breathe 3.6s ease-in-out infinite;
+}
+.gp-ring--hover {
+  inset: 0;
+  opacity: 0;
+  border-color: color-mix(in srgb, var(--plate-accent, #FF6B35) 85%, transparent);
+  animation: none;
+  transition: inset 400ms var(--ease-out), opacity 400ms var(--ease-out);
+}
+@keyframes gp-breathe {
+  0%, 100% { transform: scale(0.94); opacity: 0.25; }
+  50%      { transform: scale(1.05); opacity: 0.45; }
+}
+
+@media (hover: hover) {
+  .group\/plate:hover .group-plate {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--plate-accent, #FF6B35) 65%, transparent);
+    box-shadow: 0 20px 48px -18px color-mix(in srgb, var(--plate-accent, #FF6B35) 50%, transparent),
+                0 0 0 1px color-mix(in srgb, var(--plate-accent, #FF6B35) 25%, transparent),
+                inset 0 1px 0 0 rgba(255, 240, 220, 0.08);
+  }
+  .group\/plate:hover .gp-glyph {
+    transform: scale(1.08) rotate(-2deg);
+  }
+  .group\/plate:hover .gp-ring--hover {
+    inset: -14px;
+    opacity: 0.55;
+  }
+}
+
+/* ─── Link card (shared hover surface) ───────────────────────
+   Sitewide interactive card. Same animation vocabulary as the
+   service pill (accent bar, sweep, chevron) tuned for two-line
+   content. Used on the home page (Industries, AI Data Solutions
+   list) and the AI Data Solutions page. Opt into the anchor
+   variant by rendering as `<a>`/`<Link>`; static cards drop the
+   chevron via .link-card--static. */
+.link-card {
+  --card-accent: #FF6B35;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 18px 46px 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border-glass);
+  background: var(--card-surface);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 4px 14px -8px color-mix(in srgb, var(--card-accent) 32%, transparent),
+              0 10px 28px -16px color-mix(in srgb, var(--card-accent) 22%, transparent);
+  transition: transform 260ms var(--ease-out),
+              border-color 260ms var(--ease-out),
+              background-color 260ms var(--ease-out),
+              box-shadow 260ms var(--ease-out);
+}
+.lc-bar {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--card-accent);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transform-origin: center;
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+  pointer-events: none;
+}
+.lc-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--card-accent) 12%, transparent) 0%,
+    color-mix(in srgb, var(--card-accent) 4%, transparent) 45%,
+    transparent 80%
+  );
+  opacity: 0;
+  transform: translateX(-8%);
+  transition: opacity 260ms var(--ease-out), transform 320ms var(--ease-out);
+  pointer-events: none;
+}
+.lc-chev {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-8px);
+  font-family: var(--font-mono, monospace);
+  font-size: 14px;
+  line-height: 1;
+  color: var(--card-accent);
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out), transform 320ms var(--ease-out);
+  pointer-events: none;
+}
+.link-card--static { padding-right: 20px; }
+.link-card--static .lc-chev { display: none; }
+
+@media (hover: hover) {
+  .link-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--card-accent) 45%, transparent);
+    background: color-mix(in srgb, var(--card-accent) 5%, var(--card-surface));
+    box-shadow: 0 14px 36px -16px color-mix(in srgb, var(--card-accent) 55%, transparent),
+                inset 0 1px 0 0 rgba(255, 240, 220, 0.06);
+  }
+  .link-card:hover .lc-bar   { opacity: 1; transform: scaleY(1); }
+  .link-card:hover .lc-sweep { opacity: 1; transform: translateX(0); }
+  .link-card:hover .lc-chev  { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+/* Icon-forward variant — used where a glyph plate leads the row */
+.link-card--icon {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.link-card--icon .lc-plate {
+  flex-shrink: 0;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .link-card:hover .lc-plate {
+    transform: scale(1.08) rotate(-3deg);
+  }
+}
+
+/* Practice card — Security page. Adds a soft aurora on hover and a
+   longer, gentler transition so the eight-card grid feels calm and
+   deliberate rather than snappy. */
+.practice-card {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 380ms var(--ease-out),
+              background-color 380ms var(--ease-out),
+              box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.practice-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    460px circle at 20% 0%,
+    color-mix(in srgb, var(--card-accent) 14%, transparent) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 480ms var(--ease-out);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .practice-card:hover {
+    transform: translateY(-4px);
+  }
+  .practice-card:hover::before { opacity: 1; }
+}
+
+/* ─── Service pill (Groups 2-5 items) ────────────────────────
+   The old inline Tailwind version used `transition-transform`
+   only, so `opacity-0 → opacity-100` on hover was instant and the
+   ping ripple's `opacity-70 → opacity-0` played BACKWARDS on
+   hover-off — which looked like "the effect appears when you
+   move off". Rebuilt so all four hover properties (opacity,
+   transform, background, border) transition together, in the
+   same direction, both on enter and on leave. */
+.service-pill {
+  --pill-accent: #FF6B35;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  overflow: hidden;
+  padding: 14px 44px 14px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glass);
+  background: var(--card-surface);
+  min-height: 56px;    /* every pill stands at the same base height */
+  height: 100%;        /* stretches to the tallest sibling in its row */
+  box-shadow: 0 4px 12px -8px color-mix(in srgb, var(--pill-accent) 32%, transparent),
+              0 10px 22px -14px color-mix(in srgb, var(--pill-accent) 20%, transparent);
+  transition: transform 260ms var(--ease-out),
+              border-color 260ms var(--ease-out),
+              background-color 260ms var(--ease-out),
+              box-shadow 260ms var(--ease-out);
+  will-change: transform;
+}
+.pill-bar {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--pill-accent);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transform-origin: center;
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+.pill-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--pill-accent) 14%, transparent) 0%,
+    color-mix(in srgb, var(--pill-accent) 6%, transparent) 40%,
+    transparent 75%
+  );
+  opacity: 0;
+  transform: translateX(-8%);
+  transition: opacity 260ms var(--ease-out), transform 320ms var(--ease-out);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.pill-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+.pill-dot-core {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--pill-accent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--pill-accent) 55%, transparent);
+  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+}
+.pill-dot-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--pill-accent);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 340ms var(--ease-out), transform 340ms var(--ease-out);
+  pointer-events: none;
+}
+.pill-label {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  line-height: 1.35;
+  transition: transform 260ms var(--ease-out), color 260ms var(--ease-out);
+}
+.pill-chev {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-8px);
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  color: var(--pill-accent);
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out), transform 320ms var(--ease-out);
+}
+
+/* HOVER — all properties transition together, so leaving reverses
+   the same animation in the opposite direction. No inverted ping. */
+@media (hover: hover) {
+  .service-pill:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--pill-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--pill-accent) 6%, var(--card-surface));
+    box-shadow: 0 10px 32px -14px color-mix(in srgb, var(--pill-accent) 55%, transparent),
+                inset 0 1px 0 0 rgba(255, 240, 220, 0.06);
+  }
+  .service-pill:hover .pill-bar {
+    opacity: 1;
+    transform: scaleY(1);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--pill-accent) 65%, transparent);
+  }
+  .service-pill:hover .pill-sweep {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .service-pill:hover .pill-dot-core {
+    transform: scale(1.15);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--pill-accent) 85%, transparent),
+                0 0 18px color-mix(in srgb, var(--pill-accent) 45%, transparent);
+  }
+  .service-pill:hover .pill-dot-halo {
+    opacity: 0.35;
+    transform: scale(2.4);
+  }
+  .service-pill:hover .pill-label {
+    transform: translateX(4px);
+  }
+  .service-pill:hover .pill-chev {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* ─── Role card (AI Annotation section) ─────────────────────
+   Bounding-box corner brackets that animate in on hover,
+   echoing the annotation-cursor language. Resting ember shadow
+   ties the card grid into the site-wide warm envelope. */
+.role-card {
+  position: relative;
+  box-shadow: 0 4px 14px -8px color-mix(in srgb, var(--role-accent, #FF8F5C) 30%, transparent),
+              0 12px 28px -16px color-mix(in srgb, var(--role-accent, #FF8F5C) 22%, transparent);
+  transition: transform 300ms var(--ease-out),
+              border-color 300ms var(--ease-out),
+              box-shadow 300ms var(--ease-out);
+}
+.role-bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--role-accent, #E9C46A);
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out), transform 320ms var(--ease-out);
+  pointer-events: none;
+}
+.role-bracket--tl { top: 10px;    left: 10px;    border-right: 0; border-bottom: 0; transform: translate(4px, 4px); }
+.role-bracket--tr { top: 10px;    right: 10px;   border-left: 0;  border-bottom: 0; transform: translate(-4px, 4px); }
+.role-bracket--bl { bottom: 10px; left: 10px;    border-right: 0; border-top: 0;    transform: translate(4px, -4px); }
+.role-bracket--br { bottom: 10px; right: 10px;   border-left: 0;  border-top: 0;    transform: translate(-4px, -4px); }
+.role-card:hover .role-bracket {
+  opacity: 0.85;
+  transform: translate(0, 0);
+}
+
+/* Industry card icon — animated ring pulses out on hover, glyph
+   inside eases up slightly. Keeps the sector cards feeling alive
+   without competing with the copy for attention. */
+.industry-icon {
+  position: relative;
+  transition: transform 320ms var(--ease-out);
+}
+.industry-icon__ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--plate-accent, #FF6B35) 45%, transparent);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 380ms var(--ease-out), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.industry-icon svg {
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .group:hover .industry-icon {
+    transform: translateZ(20px) scale(1.06);
+  }
+  .group:hover .industry-icon__ring {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  .group:hover .industry-icon svg {
+    transform: translateY(-1.5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .industry-icon,
+  .industry-icon svg,
+  .industry-icon__ring { transition: none; }
+}
+
+/* Role icon — glyph is split into .glyph-a / .glyph-b groups so a
+   split-and-reunite motion runs on hover. Two elements ease apart
+   along opposite axes then come back together. Kept short and
+   subtle (no continuous animation, no scale explosion). */
+.role-icon__svg .glyph-a,
+.role-icon__svg .glyph-b {
+  transition: transform 520ms cubic-bezier(0.34, 1.4, 0.5, 1);
+  transform-origin: center;
+}
+@media (hover: hover) {
+  .role-card:hover .role-icon__svg {
+    animation: role-icon-pulse 620ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .role-card:hover .role-icon__svg .glyph-a {
+    animation: glyph-split-a 620ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .role-card:hover .role-icon__svg .glyph-b {
+    animation: glyph-split-b 620ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+@keyframes role-icon-pulse {
+  0%   { transform: scale(1); }
+  55%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes glyph-split-a {
+  0%   { transform: translate(0, 0); }
+  55%  { transform: translate(-2.2px, -1.6px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes glyph-split-b {
+  0%   { transform: translate(0, 0); }
+  55%  { transform: translate(2.2px, 1.6px); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .role-card:hover .role-icon__svg,
+  .role-card:hover .role-icon__svg .glyph-a,
+  .role-card:hover .role-icon__svg .glyph-b {
+    animation: none;
+  }
+}
+
+/* ─── Annotation Types cards (landscape) ────────────────────
+   Each card is horizontal: animation cell (≈3/7) + text cell
+   (≈4/7). Loops run continuously so the illustration reads
+   the annotation type at a glance. Palette stays within the
+   ember/gold system. Corner brackets echo the R-cards. */
+.annot-card {
+  min-height: 240px;
+}
+.annot-anim {
+  flex: 0 0 43%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background:
+    linear-gradient(160deg, rgba(255,143,92,0.05) 0%, rgba(20,15,11,0.35) 100%);
+  border-right: 1px solid var(--border-glass);
+  overflow: hidden;
+}
+[data-theme='light'] .annot-anim {
+  background:
+    linear-gradient(160deg, rgba(20,15,11,0.92) 0%, rgba(38,26,18,0.96) 100%);
+  color: rgba(255,240,220,0.9);
+}
+.annot-svg { width: 100%; height: 100%; max-height: 220px; display: block; color: rgba(255,240,220,0.75); }
+/* All ten annotation-type illustrations use `infinite` CSS animations
+   that otherwise run from mount regardless of scroll position — a
+   constant background cost for the entire time this page is open,
+   since a browser doesn't reliably stop ticking a descendant's
+   animation just because it's off-screen. A shared IntersectionObserver
+   (AnnotationTypesSection) toggles this per card. */
+.annot-anim[data-paused='true'] * {
+  animation-play-state: paused !important;
+}
+.annot-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 22px 22px;
+}
+@media (max-width: 640px) {
+  .annot-card { flex-direction: column; min-height: 0; }
+  .annot-anim {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 180px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-glass);
+  }
+  .annot-body { padding: 18px 18px 20px 18px; }
+}
+.annot-bracket {
+  position: absolute;
+  width: 12px; height: 12px;
+  border-color: var(--annot-accent);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.34, 1.4, 0.5, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+.annot-card:hover .annot-bracket { opacity: 0.9; }
+.annot-bracket--tl { top: 8px; left: 8px; border-top-width: 1.4px; border-left-width: 1.4px; }
+.annot-bracket--tr { top: 8px; right: 8px; border-top-width: 1.4px; border-right-width: 1.4px; }
+.annot-bracket--bl { bottom: 8px; left: 8px; border-bottom-width: 1.4px; border-left-width: 1.4px; }
+.annot-bracket--br { bottom: 8px; right: 8px; border-bottom-width: 1.4px; border-right-width: 1.4px; }
+
+/* The annotation cells use a slightly-shifted cream tone
+   (rgba(246,235,218,…)) instead of the site's default off-white
+   (rgba(255,240,220,…)) so the global light-theme SVG shim above
+   leaves them alone — preserving each element's intended alpha. */
+
+/* ─── HowWeOperate (home page) — scrollytelling chrome ──── */
+.op-section {
+  background:
+    radial-gradient(circle at 20% 10%, color-mix(in srgb, #FF6B35 8%, transparent) 0%, transparent 55%),
+    radial-gradient(circle at 80% 90%, color-mix(in srgb, #E9C46A 6%, transparent) 0%, transparent 55%);
+}
+[data-theme='light'] .op-section {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,107,53,0.10) 0%, transparent 55%),
+    radial-gradient(circle at 80% 90%, rgba(233,196,106,0.10) 0%, transparent 55%);
+}
+.op-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, #FF6B35 6%, transparent) 0%, transparent 65%);
+  opacity: 0.55;
+  animation: op-backdrop-pulse 8s ease-in-out infinite;
+}
+@keyframes op-backdrop-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+/* Step indicator: 03 / 06 · row of pills */
+.op-step-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass-strong);
+  background: var(--card-surface);
+  backdrop-filter: blur(8px);
+}
+.op-step-num {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #FF8F3C;
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.op-step-num > span:first-child { color: #FF6B35; }
+.op-step-sep { opacity: 0.6; color: var(--text-body); font-weight: 500; }
+.op-step-num > span:last-child { color: var(--text-strong); }
+.op-step-dots {
+  display: inline-flex;
+  gap: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border-glass);
+}
+.op-step-dot {
+  display: block;
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text-strong) 18%, transparent);
+  transition: background 380ms var(--ease-out), width 380ms var(--ease-out);
+}
+.op-step-dot[data-active="true"] {
+  background: linear-gradient(90deg, #FF6B35, #E9C46A);
+  width: 28px;
+}
+@media (max-width: 768px) {
+  .op-step-dot { width: 14px; }
+  .op-step-dot[data-active="true"] { width: 18px; }
+}
+
+/* Illustration wrapper — clamps the SVG to a max height while
+   allowing it to fill the ClayFrame width. */
+.op-illust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  min-height: 260px;
+}
+.op-svg {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  color: rgba(246,235,218,0.85);
+  display: block;
+}
+
+/* ─── HowWeOperate illustration keyframes ─────────────────
+   IMPORTANT rules for these anims:
+   1. NEVER animate `transform` on an SVG <g> that already
+      has a `transform="translate(x y)"` positioning attribute
+      — CSS transform *replaces* it and yanks the group to
+      the origin. Use opacity / stroke-dashoffset / width
+      instead, or animate an element without a transform attr.
+   2. Entrance anims use one-shot (iteration-count 1) with
+      forwards fill so elements stay visible after intro and
+      don't flicker back to opacity 0 on the next iteration.
+   3. Continuous anims (sweep, dial draw, needle, bars, spark)
+      loop infinitely and design keyframes so opacity stays
+      high across the cycle. */
+
+/* One-shot entrance fades — play once, hold at end */
+@keyframes op-in-op {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+/* Continuous heartbeat pulse — used on <circle> elements that
+   have NO transform attribute, so CSS transform composes cleanly. */
+@keyframes op-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.9); opacity: 0.35; }
+}
+/* Small pulse — for tiny status indicators where a 1.9x scale
+   would blow out of the surrounding chip / dashboard. */
+@keyframes op-pulse-sm {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.7; }
+}
+/* Appearance cycle — periodically fades in, holds visible, then
+   fades out and stays hidden for a moment before cycling. Use
+   staggered animation-delay so a strip of elements pops in one
+   at a time instead of all together. */
+@keyframes op-appear {
+  0% { opacity: 0; }
+  20%, 75% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+/* Dashed-line march — pipes the connecting line dashes so the
+   flow between the two silhouettes feels alive. */
+@keyframes op-dashflow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -64; }
+}
+/* Batch shimmer — cycles a highlight border color on the batches
+   so the "queued" strip has visible life without moving anything. */
+@keyframes op-shimmer {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+/* Subtle magnifier hover — the <g> here has NO transform attribute,
+   so a CSS transform composes cleanly with none. Motion is small
+   so the lens doesn't leave the doc. */
+@keyframes op-mag-hover {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-8px, -4px); }
+  50% { transform: translate(4px, 6px); }
+  75% { transform: translate(6px, -2px); }
+}
+/* Scan sweep — travels via stroke-dashoffset or opacity-only.
+   We drive its position from a rect wrapped in a group instead
+   of transforming it (see .op-sweep-wrap for the movement). */
+@keyframes op-sweep {
+  0%, 6% { opacity: 0; }
+  15%, 85% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+/* Line-box draw (bboxes on labelled tiles) */
+@keyframes op-lbl-box {
+  0%, 8% { stroke-dashoffset: 136; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+/* Big score dial arc — dasharray is 220 (matched in the JSX) so
+   offset 220 hides the whole stroke with no leftover sliver at
+   the right-hand cap. Keyframe closes the loop with a smooth
+   return to hidden before restart, so no snap between iterations. */
+@keyframes op-dial {
+  0%, 8% { stroke-dashoffset: 220; }
+  60%, 78% { stroke-dashoffset: 50; }
+  95%, 100% { stroke-dashoffset: 220; }
+}
+/* Sparkline draw */
+@keyframes op-spark {
+  0%, 10% { stroke-dashoffset: 120; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+/* Horizontal fill via CSS transform on a rect. The <rect> has
+   no `transform` attribute so this composes cleanly. Width is
+   set explicitly on the rect (real pixels) and this simply
+   scales it left-to-right. */
+@keyframes op-progress-scale {
+  0%, 10% { transform: scaleX(0); }
+  85%, 92% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+/* Metric bars — same scaleX trick, hold at 1 longer */
+@keyframes op-bar-scale {
+  0%, 15% { transform: scaleX(0); }
+  80%, 100% { transform: scaleX(1); }
+}
+
+/* Continuous "breathe" — replaces the old one-shot fade so scenes
+   feel alive without ever dropping to opacity 0. Each element pulses
+   between 0.75 and 1.0 on a slow cycle with per-instance delays. */
+@keyframes op-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.op-fade-in,
+.op-bubble-in,
+.op-chip-in,
+.op-branch-in,
+.op-batch-in,
+.op-lbl-tag,
+.op-reviewer,
+.op-artifact-in {
+  animation: op-breathe 3.4s ease-in-out infinite;
+}
+.op-pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: op-pulse 2.2s ease-in-out infinite;
+}
+.op-pulse-sm {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: op-pulse-sm 2s ease-in-out infinite;
+}
+.op-appear {
+  animation: op-appear 3.6s ease-in-out infinite;
+}
+.op-dashflow { animation: op-dashflow 1.8s linear infinite; }
+.op-shimmer { animation: op-shimmer 2.4s ease-in-out infinite; }
+.op-mag-hover {
+  transform-origin: 132px 130px;
+  animation: op-mag-hover 5s ease-in-out infinite;
+}
+.op-sweep { animation: op-sweep 4.8s cubic-bezier(0.65,0,0.35,1) infinite; }
+.op-lbl-box { animation: op-lbl-box 4.6s cubic-bezier(0.65,0,0.35,1) infinite; }
+.op-dial { animation: op-dial 5s cubic-bezier(0.65,0,0.35,1) infinite; }
+/* Progress bar fill — scaleX on a rect that has its full pixel
+   width baked in, so the fill respects the actual track length. */
+.op-progress-fill {
+  transform-origin: left center;
+  transform-box: fill-box;
+  animation: op-progress-scale 4.4s cubic-bezier(0.65,0,0.35,1) infinite;
+}
+/* Needle: the <line> element has no `transform` attribute, so a CSS
+   transform here composes cleanly with none — safe to animate.
+   The loop closes with a smooth return to the start position so
+   there's no visible snap between iterations. */
+@keyframes op-needle-rot {
+  0%, 8% { transform: rotate(-90deg); }
+  60%, 78% { transform: rotate(72deg); }
+  95%, 100% { transform: rotate(-90deg); }
+}
+.op-needle {
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+  animation: op-needle-rot 5s cubic-bezier(0.34,1.3,0.5,1) infinite;
+}
+.op-bar {
+  transform-origin: left center;
+  transform-box: fill-box;
+  animation: op-bar-scale 5s cubic-bezier(0.65,0,0.35,1) infinite;
+}
+.op-spark { animation: op-spark 5s cubic-bezier(0.65,0,0.35,1) infinite; }
+
+/* Every op-* animation above is `infinite` — five of the six step
+   illustrations in HowWeOperate sit at opacity 0 at any moment, but a
+   browser doesn't reliably stop ticking a descendant's CSS animation
+   just because an ancestor is invisible. The scroll effect toggles
+   this attribute on whichever illustration isn't the active step (and
+   on all of them once the section itself is off-screen) — a wildcard
+   descendant selector covers every current and future op-* class
+   without needing to list them here too. */
+.op-illust[data-paused='true'] * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-backdrop,
+  .op-fade-in, .op-bubble-in, .op-pulse, .op-sweep,
+  .op-chip-in, .op-branch-in, .op-batch-in, .op-progress-fill,
+  .op-lbl-box, .op-lbl-tag, .op-reviewer,
+  .op-dial, .op-needle, .op-bar, .op-spark, .op-artifact-in { animation: none !important; opacity: 1 !important; }
+}
+
+/* ─── Operations MODE TOGGLE chip ───────────────────────── */
+.ops-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  transition: color 240ms var(--ease-out), background 240ms var(--ease-out), transform 240ms var(--ease-out);
+}
+.ops-mode-btn:hover { color: var(--text-strong); }
+.ops-mode-btn.is-on {
+  color: #0A0805;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8F5C 100%);
+  box-shadow:
+    0 0 0 1px rgba(255,107,53,0.35),
+    0 8px 22px -8px rgba(255,107,53,0.55);
+}
+
+/* ─── Operations vertical timeline (used in ALL mode) ─────── */
+.ops-timeline {
+  position: relative;
+  padding-left: 68px;
+}
+@media (max-width: 767px) {
+  .ops-timeline { padding-left: 44px; }
+}
+.ops-spine {
+  position: absolute;
+  left: 26px;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--border-glass-strong) 8%,
+    var(--border-glass-strong) 92%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+@media (max-width: 767px) { .ops-spine { left: 15px; } }
+.ops-row { position: relative; padding: 20px 0; }
+.ops-row + .ops-row { margin-top: 28px; }
+@media (min-width: 1024px) {
+  .ops-row + .ops-row { margin-top: 48px; }
+}
+.ops-pip {
+  position: absolute;
+  top: 28px;
+  left: -54px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .ops-pip { left: -36px; width: 32px; height: 32px; top: 18px; }
+}
+.ops-pip-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--annot-accent) 32%, transparent);
+  background:
+    radial-gradient(circle at center, color-mix(in srgb, var(--annot-accent) 12%, transparent) 0%, transparent 70%),
+    var(--card-surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--bg-page) 92%, transparent);
+}
+.ops-pip-core {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--annot-accent);
+}
+@media (max-width: 767px) { .ops-pip-core { font-size: 9.5px; } }
+.ops-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+@media (min-width: 1024px) {
+  .ops-stage {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 44px;
+  }
+}
+.ops-row[data-flip="true"] .ops-stage { direction: rtl; }
+.ops-row[data-flip="true"] .ops-stage > * { direction: ltr; }
+.ops-anim {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid var(--border-glass);
+  overflow: hidden;
+  padding: 24px;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--annot-accent) 10%, transparent) 0%, transparent 60%),
+    linear-gradient(160deg, rgba(20,15,11,0.92) 0%, rgba(28,22,17,0.94) 100%);
+}
+@media (min-width: 1024px) {
+  .ops-anim { min-height: 320px; padding: 32px; }
+}
+.ops-anim > svg,
+.ops-anim > * > svg {
+  width: 100%;
+  height: 100%;
+  max-height: 300px;
+  display: block;
+}
+.ops-anim::after {
+  content: '';
+  position: absolute;
+  top: 10px; left: 10px; right: 10px; bottom: 10px;
+  border: 1px dashed color-mix(in srgb, var(--annot-accent) 22%, transparent);
+  border-radius: 14px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+.ops-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px 4px;
+}
+@media (min-width: 1024px) { .ops-copy { padding: 12px 8px; } }
+
+/* ─── Operations pinned carousel (AI & Data Solutions) ─────
+   Desktop: the section is `total × 100vh` tall. Inner stage
+   sticks to viewport top. Scroll progress swaps the active
+   slide with a right-to-left cross-fade so the card box
+   dissolves off left and the next enters from the right.
+   Mobile: same slides in a native snap-scroll strip. */
+
+.ops-pin {
+  position: relative;
+  width: 100%;
+}
+.ops-pin-inner {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 92px 24px 128px;
+}
+.ops-stage-card {
+  position: relative;
+  width: min(1240px, 92vw);
+  height: min(560px, 68vh);
+  display: block;
+}
+.ops-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  opacity: 0;
+  transform: translate3d(60px, 0, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.65, 0, 0.35, 1),
+    transform 720ms cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.ops-slide[data-state="active"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+.ops-slide[data-state="past"] {
+  opacity: 0;
+  transform: translate3d(-60px, 0, 0);
+}
+.ops-slide-anim {
+  position: relative;
+  height: 100%;
+  min-height: 320px;
+  border-radius: 22px;
+  border: 1px solid var(--border-glass);
+  overflow: hidden;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--annot-accent) 10%, transparent) 0%, transparent 60%),
+    linear-gradient(160deg, rgba(20,15,11,0.92) 0%, rgba(28,22,17,0.94) 100%);
+}
+.ops-slide-anim > svg,
+.ops-slide-anim > * > svg {
+  width: 100%;
+  height: 100%;
+  max-height: 460px;
+  display: block;
+}
+.ops-slide-anim::after {
+  content: '';
+  position: absolute;
+  top: 12px; left: 12px; right: 12px; bottom: 12px;
+  border: 1px dashed color-mix(in srgb, var(--annot-accent) 22%, transparent);
+  border-radius: 16px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+.ops-slide-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 4px;
+}
+
+/* Progress controls sit below the stage, floating on the pinned viewport */
+.ops-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass-strong);
+  background: var(--card-surface);
+  backdrop-filter: blur(12px);
+  z-index: 5;
+}
+.ops-nav-btn {
+  width: 34px; height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 107, 53, 0.35);
+  color: #FFB98A;
+  background: color-mix(in srgb, #FF6B35 10%, transparent);
+  transition: color 200ms var(--ease-out), background 200ms var(--ease-out),
+              border-color 200ms var(--ease-out), transform 200ms var(--ease-out),
+              box-shadow 200ms var(--ease-out);
+}
+.ops-nav-btn:hover:not(:disabled) {
+  color: #0A0805;
+  border-color: #FF6B35;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8F5C 100%);
+  box-shadow:
+    0 0 0 1px rgba(255,107,53,0.35),
+    0 6px 18px -6px rgba(255,107,53,0.55);
+  transform: translateY(-1px);
+}
+.ops-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  color: rgba(255, 185, 138, 0.5);
+}
+.ops-progress {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--text-strong);
+}
+.ops-progress-num { font-weight: 700; color: var(--annot-accent); }
+.ops-progress-sep { opacity: 0.45; }
+.ops-progress-tot { opacity: 0.7; }
+.ops-progress-title {
+  margin-left: 14px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  letter-spacing: 0;
+  color: var(--text-body);
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ops-progress-dots {
+  display: inline-flex;
+  gap: 6px;
+  padding: 0 4px;
+  border-left: 1px solid var(--border-glass);
+  border-right: 1px solid var(--border-glass);
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.ops-dot {
+  width: 8px; height: 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--text-strong) 22%, transparent);
+  background: transparent;
+  transition: all 220ms var(--ease-out);
+}
+.ops-dot:hover { border-color: color-mix(in srgb, var(--text-strong) 40%, transparent); }
+.ops-dot.is-active {
+  background: var(--annot-accent);
+  border-color: var(--annot-accent);
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--annot-accent) 18%, transparent);
+}
+.ops-hint {
+  position: absolute;
+  top: 96px;
+  right: 6vw;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.72;
+  transition: opacity 400ms var(--ease-out);
+}
+.ops-hint.is-hidden { opacity: 0; }
+.ops-hint-arrow {
+  font-size: 22px;
+  animation: ops-hint-bob 2s ease-in-out infinite;
+}
+@keyframes ops-hint-bob {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50% { transform: translateY(6px); opacity: 0.4; }
+}
+
+/* ─── Mobile snap-scroll strip ─── */
+.ops-mobile {
+  position: relative;
+  margin-top: 44px;
+  padding: 0 0 32px;
+}
+.ops-mobile-track {
+  display: flex;
+  gap: 16px;
+  padding: 0 20px 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.ops-mobile-track::-webkit-scrollbar { display: none; }
+.ops-mobile-slide {
+  flex: 0 0 88%;
+  max-width: 420px;
+  scroll-snap-align: center;
+  border-radius: 20px;
+  border: 1px solid var(--border-glass);
+  background: var(--card-surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.ops-mobile-slide .ops-slide-anim {
+  height: 240px;
+  min-height: 240px;
+  flex: 0 0 240px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-glass);
+}
+.ops-mobile-copy {
+  padding: 20px 20px 24px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.ops-mobile-copy h3 {
+  margin-top: 8px;
+}
+.ops-mobile-copy p {
+  margin-top: 8px;
+}
+.ops-mobile-hint {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
+/* ─── Compact "view all" grid card ─── */
+.ops-compact-anim {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid var(--border-glass);
+  overflow: hidden;
+  padding: 12px;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(160deg, rgba(20,15,11,0.92) 0%, rgba(28,22,17,0.94) 100%);
+}
+.ops-compact-anim svg,
+.ops-compact-anim > * > svg {
+  width: 100%;
+  height: 100%;
+  max-height: 180px;
+  display: block;
+}
+
+/* View-all button — subtle hover accent */
+.ops-viewall:hover {
+  border-color: var(--annot-accent, #FF8F5C);
+  background: color-mix(in srgb, var(--annot-accent, #FF8F5C) 8%, var(--card-surface));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ops-slide,
+  .ops-hint-arrow { transition: none !important; animation: none !important; }
+}
+
+/* ─── BBox anim keyframes ───────────────────────────────── */
+@keyframes bbox-target-fade {
+  0%, 40% { opacity: 0.85; transform: scale(1); }
+  60%, 100% { opacity: 0; transform: scale(1.2); }
+}
+@keyframes bbox-box-draw {
+  0%, 40% { stroke-dashoffset: 412; }
+  70%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes bbox-corner-in {
+  0%, 45% { opacity: 0; transform: scale(0.6); }
+  70%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes bbox-label-in {
+  0%, 72% { opacity: 0; transform: translate(46px, 26px); }
+  90%, 100% { opacity: 1; transform: translate(46px, 18px); }
+}
+.bbox-target { animation: bbox-target-fade 4.2s ease-in-out infinite; transform-origin: 90px 90px; transform-box: fill-box; }
+.bbox-box rect { animation: bbox-box-draw 4.2s cubic-bezier(0.65,0,0.35,1) infinite; }
+.bbox-corner { transform-origin: center; transform-box: fill-box; animation: bbox-corner-in 4.2s ease-in-out infinite; }
+.bbox-label { animation: bbox-label-in 4.2s ease-out infinite; }
+
+/* ─── Polygon anim keyframes ─────────────────────────────── */
+@keyframes poly-outline-draw {
+  0% { stroke-dashoffset: 640; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes poly-fill-in {
+  0%, 40% { opacity: 0; }
+  70%, 100% { opacity: 1; }
+}
+@keyframes poly-vertex-in {
+  0%, 20% { opacity: 0; transform: scale(0.3); }
+  50%, 100% { opacity: 1; transform: scale(1); }
+}
+.poly-outline { animation: poly-outline-draw 5s cubic-bezier(0.65,0,0.35,1) infinite; }
+.poly-fill { animation: poly-fill-in 5s ease-in-out infinite; }
+.poly-vertex { transform-origin: center; transform-box: fill-box; animation: poly-vertex-in 5s ease-out infinite; }
+
+/* ─── Pose anim keyframes ────────────────────────────────── */
+@keyframes pose-kp-in {
+  0%, 10% { opacity: 0; transform: scale(0.3); }
+  35%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes pose-bone-draw {
+  0%, 70% { stroke-dashoffset: 80; opacity: 0; }
+  85%, 100% { stroke-dashoffset: 0; opacity: 0.9; }
+}
+.pose-kp { transform-origin: center; transform-box: fill-box; animation: pose-kp-in 5s ease-out infinite; }
+.pose-bone { animation: pose-bone-draw 5s cubic-bezier(0.65,0,0.35,1) infinite; }
+
+/* ─── Cuboid rotate ─────────────────────────────────────── */
+@keyframes cuboid-rot {
+  0%, 100% { transform: rotate(-4deg) skewY(-1deg); }
+  50% { transform: rotate(4deg) skewY(1deg); }
+}
+.cuboid-rot { animation: cuboid-rot 6s ease-in-out infinite; }
+
+/* ─── LiDAR sweep + dot pulse ───────────────────────────── */
+@keyframes lidar-sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes lidar-pt-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+.lidar-sweep { animation: lidar-sweep 4s linear infinite; transform-origin: center; }
+.lidar-pt { transform-origin: center; transform-box: fill-box; animation: lidar-pt-pulse 2.8s ease-in-out infinite; }
+
+/* ─── Video tracking movers ─────────────────────────────── */
+@keyframes track-mover {
+  0% { transform: translateX(-30px); }
+  100% { transform: translateX(180px); }
+}
+.track-mover { animation-name: track-mover; animation-timing-function: linear; animation-iteration-count: infinite; }
+
+/* ─── NER span pop ──────────────────────────────────────── */
+@keyframes ner-span-in {
+  0%, 20% { opacity: 0; transform: translateY(2px); }
+  40%, 90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; }
+}
+.ner-span {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: ner-span-in 6s ease-in-out infinite;
+}
+
+/* ─── Audio play + caption swap ─────────────────────────── */
+@keyframes audio-play {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(152px); }
+}
+@keyframes audio-cap-1 {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes audio-cap-2 {
+  0%, 45% { opacity: 0; }
+  55%, 95% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.audio-play { animation: audio-play 5s linear infinite; }
+.audio-cap-1 { animation: audio-cap-1 5s steps(1) infinite; }
+.audio-cap-2 { animation: audio-cap-2 5s steps(1) infinite; }
+
+/* ─── OCR anim — scan sweep, detection boxes, field chips ── */
+@keyframes ocr-scan {
+  0% { transform: translateY(0); opacity: 0.9; }
+  100% { transform: translateY(130px); opacity: 0.9; }
+}
+@keyframes ocr-box-in {
+  0%, 10% { opacity: 0; transform: scaleX(0.4); }
+  35%, 100% { opacity: 1; transform: scaleX(1); }
+}
+@keyframes ocr-field-in {
+  0%, 40% { opacity: 0; transform: translateX(-8px); }
+  60%, 100% { opacity: 1; transform: translateX(0); }
+}
+.ocr-scan {
+  transform-box: fill-box;
+  animation: ocr-scan 4.5s cubic-bezier(0.65,0,0.35,1) infinite;
+}
+.ocr-box {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: ocr-box-in 4.5s ease-out infinite;
+}
+.ocr-field {
+  transform-box: fill-box;
+  animation: ocr-field-in 4.5s ease-out infinite;
+}
+
+/* ─── Sentiment bars fill ───────────────────────────────── */
+@keyframes senti-fill {
+  0%, 15% { width: 0 !important; }
+  60%, 100% { /* width from inline style holds */ }
+}
+@keyframes senti-score {
+  0%, 55% { opacity: 0; transform: scale(0.85); }
+  70%, 100% { opacity: 1; transform: scale(1); }
+}
+.senti-fill {
+  transform-origin: left center;
+  transform-box: fill-box;
+  animation: senti-fill 5s cubic-bezier(0.65,0,0.35,1) infinite;
+}
+.senti-score {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: senti-score 5s ease-out infinite;
+}
+
+/* ─── Operations bench anims (AI & Data Solutions page) ──── */
+/* Raw data collection — falling packets + output stream */
+/* col-packet and col-outdot replaced with SMIL animateMotion/animate in SVG */
+
+/* Schema — leaves pop in, then connector lines draw */
+@keyframes schema-leaf-in {
+  0%, 8% { opacity: 0; }
+  40%, 100% { opacity: 1; }
+}
+@keyframes schema-link-draw {
+  0%, 55% { stroke-dashoffset: 80; }
+  80%, 100% { stroke-dashoffset: 0; }
+}
+.schema-leaf {
+  animation: schema-leaf-in 5.5s ease-out infinite;
+}
+.schema-link { animation: schema-link-draw 5.5s cubic-bezier(0.65,0,0.35,1) infinite; }
+
+/* QA pipeline — packet travels along the rail */
+@keyframes qa-packet-flow {
+  0% { transform: translateX(18px); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; transform: translateX(196px); }
+  100% { opacity: 0; transform: translateX(202px); }
+}
+.qa-packet {
+  transform-box: fill-box;
+  animation: qa-packet-flow 3.6s linear infinite;
+}
+
+/* Quality-score dial + bars */
+@keyframes qs-dial-draw {
+  0%, 20% { stroke-dashoffset: 138; }
+  70%, 100% { stroke-dashoffset: 22; }
+}
+@keyframes qs-needle-swing {
+  0%, 20% { transform: rotate(-90deg); }
+  70%, 100% { transform: rotate(72deg); }
+}
+@keyframes qs-bar-fill {
+  0%, 15% { width: 0 !important; }
+  70%, 100% { /* holds inline width */ }
+}
+@keyframes qs-score-in {
+  0%, 60% { opacity: 0; transform: translateY(4px); }
+  85%, 100% { opacity: 1; transform: translateY(0); }
+}
+.qs-dial { animation: qs-dial-draw 5s cubic-bezier(0.65,0,0.35,1) infinite; }
+.qs-needle {
+  transform-origin: center bottom;
+  transform-box: fill-box;
+  animation: qs-needle-swing 5s cubic-bezier(0.34, 1.3, 0.5, 1) infinite;
+}
+.qs-bar {
+  transform-origin: left center;
+  transform-box: fill-box;
+  animation: qs-bar-fill 5s cubic-bezier(0.65,0,0.35,1) infinite;
+}
+.qs-score-text {
+  transform-box: fill-box;
+  animation: qs-score-in 5s ease-out infinite;
+}
+
+/* HITL — correction stamp + retrain loop */
+@keyframes hitl-fix {
+  0%, 25% { opacity: 0; transform: translateX(-4px); }
+  45%, 100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes hitl-stamp {
+  0%, 45% { opacity: 0; transform: scale(0.7); }
+  65%, 95% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@keyframes hitl-loop {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -60; }
+}
+.hitl-fix {
+  transform-box: fill-box;
+  animation: hitl-fix 4.5s ease-out infinite;
+}
+.hitl-stamp {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: hitl-stamp 4.5s ease-out infinite;
+}
+.hitl-loop { animation: hitl-loop 4.5s linear infinite; }
+
+/* Validation — scan sweep + pass/fail marks */
+@keyframes val-scan {
+  0% { transform: translateY(0); opacity: 0.9; }
+  100% { transform: translateY(120px); opacity: 0.9; }
+}
+@keyframes val-mark-in {
+  0%, 20% { opacity: 0; transform: scale(0.5); }
+  45%, 100% { opacity: 1; transform: scale(1); }
+}
+.val-scan {
+  transform-box: fill-box;
+  animation: val-scan 3.6s cubic-bezier(0.65,0,0.35,1) infinite;
+}
+.val-mark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: val-mark-in 3.6s ease-out infinite;
+}
+
+/* Assisted labelling — auto boxes appear, reviewer checkmark */
+@keyframes ast-autobox {
+  0%, 5% { opacity: 0; transform: scale(0.7); }
+  35%, 90% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; }
+}
+@keyframes ast-check {
+  0%, 60% { opacity: 0; transform: scale(0.5); }
+  75%, 100% { opacity: 1; transform: scale(1); }
+}
+.ast-autobox {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ast-autobox 4s ease-in-out infinite;
+}
+.ast-check {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ast-check 4s ease-out infinite;
+}
+
+/* Guideline authoring — rules type in, chips settle, agreement fills */
+@keyframes gl-rule-in {
+  0%, 10% { opacity: 0; transform: translateX(-4px); }
+  40%, 100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes gl-chip-in {
+  0%, 30% { opacity: 0; transform: translateY(4px) scale(0.7); }
+  60%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes gl-agree-fill {
+  0%, 40% { width: 0; }
+  80%, 100% { width: 86.48px; }
+}
+.gl-rule {
+  transform-box: fill-box;
+  animation: gl-rule-in 5s ease-out infinite;
+}
+.gl-chip {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: gl-chip-in 5s ease-out infinite;
+}
+.gl-agree {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: gl-agree-fill 5s cubic-bezier(0.65,0,0.35,1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bbox-target, .bbox-box rect, .bbox-corner, .bbox-label,
+  .poly-outline, .poly-fill, .poly-vertex,
+  .pose-kp, .pose-bone,
+  .cuboid-rot,
+  .lidar-sweep, .lidar-pt,
+  .track-mover,
+  .ner-span,
+  .audio-play, .audio-cap-1, .audio-cap-2,
+  .senti-fill, .senti-score,
+  .ocr-scan, .ocr-box, .ocr-field,
+  .schema-leaf, .schema-link,
+  .qa-packet,
+  .qs-dial, .qs-needle, .qs-bar, .qs-score-text,
+  .hitl-fix, .hitl-stamp, .hitl-loop,
+  .val-scan, .val-mark,
+  .ast-autobox, .ast-check,
+  .gl-rule, .gl-chip, .gl-agree { animation: none !important; }
+}
+
+/* ─── Global cursor spotlight (fixed, follows cursor) ─────────
+   Dark theme: screen-blend ember glow lifts the ink like a warm
+   lamp. Light theme: multiply-blend deeper ember pigment casts a
+   subtle warm shadow — screen would wash out on cream. */
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    600px circle at var(--cursor-x) var(--cursor-y),
+    rgba(255, 107, 53, 0.08),
+    rgba(244, 162, 97, 0.03) 30%,
+    transparent 55%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 400ms var(--ease-out);
+  will-change: background;
+}
+[data-theme='light'] .cursor-spotlight {
+  background: radial-gradient(
+    560px circle at var(--cursor-x) var(--cursor-y),
+    rgba(224, 82, 32, 0.22),
+    rgba(255, 143, 92, 0.10) 35%,
+    transparent 62%
+  );
+  mix-blend-mode: multiply;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LeadBot — floating robo assistant (bottom-right).
+   Appears after the dwell timer. Cookie consent is gated at submit.
+   ═══════════════════════════════════════════════════════════════ */
+.lead-bot {
+  position: fixed;
+  right: 20px;
+  /* Sit above the ScrollJump pill (44px tall + its own ~28px bottom
+     offset + a small gap) so the two don't collide in the corner. */
+  bottom: 84px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+.lead-bot > * { pointer-events: auto; }
+@media (max-width: 640px) {
+  .lead-bot { right: 12px; bottom: 72px; }
+}
+
+/* ── Floating bubble (avatar FAB) ── */
+.lead-bot__fab {
+  position: relative;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%,
+    rgba(255, 200, 150, 0.35),
+    rgba(20, 15, 11, 0.85) 65%);
+  border: 1px solid rgba(255, 143, 92, 0.45);
+  box-shadow: 0 12px 32px -8px rgba(255, 107, 53, 0.55),
+              0 4px 16px -6px rgba(0, 0, 0, 0.6),
+              inset 0 1px 0 0 rgba(255, 240, 220, 0.35);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 260ms var(--ease-spring), box-shadow 260ms var(--ease-out);
+  animation: lb-fab-in 520ms var(--ease-spring);
+}
+/* Pre-submit: large, attention-seeking */
+.lead-bot__fab--large { width: 76px; height: 76px; }
+/* Post-submit: compact, calm — still there, less shouty */
+.lead-bot__fab--small { width: 52px; height: 52px; }
+.lead-bot__fab:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 18px 40px -8px rgba(255, 107, 53, 0.7),
+              0 6px 20px -6px rgba(0, 0, 0, 0.7),
+              inset 0 1px 0 0 rgba(255, 240, 220, 0.45);
+}
+.lead-bot__fab-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FF6B35, #E05220);
+  color: #FFF0DC;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  animation: lb-badge-ping 2.4s ease-in-out infinite;
+}
+.lead-bot__fab-badge--soft {
+  width: 16px; height: 16px;
+  background: linear-gradient(135deg, #F4A261, #E9C46A);
+  color: #1A0F08;
+  animation: none;
+}
+/* Concentric attention pulse behind the large FAB — three rings that
+   ripple outward at a lazy cadence so it reads as "hello, I'm here"
+   without feeling like a UI alarm. */
+.lead-bot__fab-pulse,
+.lead-bot__fab-pulse::before,
+.lead-bot__fab-pulse::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 143, 92, 0.55);
+  pointer-events: none;
+  content: '';
+  animation: lb-fab-pulse 2.4s var(--ease-out) infinite;
+}
+.lead-bot__fab-pulse::before { animation-delay: 0.8s; }
+.lead-bot__fab-pulse::after  { animation-delay: 1.6s; }
+@keyframes lb-fab-in {
+  from { transform: translateY(20px) scale(0.6); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes lb-badge-ping {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+@keyframes lb-fab-pulse {
+  0%   { opacity: 0.75; transform: scale(1);   }
+  75%  { opacity: 0;    transform: scale(1.55); }
+  100% { opacity: 0;    transform: scale(1.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lead-bot__fab-pulse,
+  .lead-bot__fab-pulse::before,
+  .lead-bot__fab-pulse::after { animation: none !important; opacity: 0.3; }
+}
+
+/* ── Teaser tooltip ── */
+.lead-bot__teaser {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 260px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 14px;
+  background: rgba(20, 15, 11, 0.92);
+  border: 1px solid rgba(255, 143, 92, 0.35);
+  color: rgba(250, 245, 238, 0.95);
+  font-size: 12.5px;
+  font-family: var(--font-body);
+  line-height: 1.35;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  animation: lb-teaser-in 380ms var(--ease-out) both;
+}
+.lead-bot__teaser-x {
+  width: 20px; height: 20px;
+  border-radius: 9999px;
+  display: grid; place-items: center;
+  color: rgba(250, 245, 238, 0.55);
+  background: rgba(250, 245, 238, 0.05);
+  transition: color 160ms, background 160ms;
+}
+.lead-bot__teaser-x:hover { color: #FF8F5C; background: rgba(255, 143, 92, 0.15); }
+[data-theme='light'] .lead-bot__teaser {
+  background: rgba(255, 253, 248, 0.98);
+  border-color: rgba(255, 107, 53, 0.35);
+  color: rgba(38, 26, 18, 0.9);
+  box-shadow: 0 12px 26px -10px rgba(224, 82, 32, 0.28);
+}
+@keyframes lb-teaser-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Chat panel ── */
+.lead-bot__panel {
+  width: min(360px, calc(100vw - 24px));
+  border-radius: 20px;
+  background: rgba(20, 15, 11, 0.94);
+  border: 1px solid rgba(255, 143, 92, 0.32);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75),
+              0 8px 24px -10px rgba(255, 107, 53, 0.35),
+              inset 0 1px 0 0 rgba(255, 240, 220, 0.08);
+  overflow: hidden;
+  animation: lb-panel-in 320ms var(--ease-spring) both;
+}
+[data-theme='light'] .lead-bot__panel {
+  background: rgba(255, 253, 248, 0.98);
+  border-color: rgba(255, 107, 53, 0.28);
+  box-shadow: 0 24px 60px -20px rgba(224, 82, 32, 0.28),
+              0 10px 26px -12px rgba(120, 60, 20, 0.24),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+@keyframes lb-panel-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.lead-bot__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  border-bottom: 1px solid rgba(255, 240, 220, 0.08);
+  background: linear-gradient(180deg, rgba(255, 143, 92, 0.09), transparent);
+}
+[data-theme='light'] .lead-bot__head {
+  border-bottom-color: rgba(38, 26, 18, 0.08);
+  background: linear-gradient(180deg, rgba(255, 107, 53, 0.10), transparent);
+}
+.lead-bot__head-avatar {
+  width: 44px; height: 44px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 200, 150, 0.4), rgba(20, 15, 11, 0.85) 65%);
+  border: 1px solid rgba(255, 143, 92, 0.4);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.lead-bot__head-meta { flex: 1; min-width: 0; }
+.lead-bot__head-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-strong);
+  letter-spacing: -0.01em;
+}
+.lead-bot__head-sub {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+.lead-bot__close {
+  width: 28px; height: 28px;
+  border-radius: 9999px;
+  display: grid; place-items: center;
+  color: var(--text-muted);
+  background: transparent;
+  transition: background 160ms, color 160ms;
+}
+.lead-bot__close:hover { color: #FF8F5C; background: rgba(255, 143, 92, 0.12); }
+
+.lead-bot__body {
+  padding: 16px 16px 12px;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lead-bot__msg {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-strong);
+  animation: lb-msg-in 340ms var(--ease-out) both;
+}
+.lead-bot__msg--done {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+}
+@keyframes lb-msg-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.lead-bot__input {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--text-strong);
+  background: rgba(255, 240, 220, 0.05);
+  border: 1px solid rgba(255, 240, 220, 0.12);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 160ms, background 160ms;
+}
+.lead-bot__input::placeholder { color: var(--text-muted); }
+.lead-bot__input:focus {
+  border-color: rgba(255, 143, 92, 0.6);
+  background: rgba(255, 143, 92, 0.06);
+}
+[data-theme='light'] .lead-bot__input {
+  background: rgba(255, 253, 248, 0.9);
+  border-color: rgba(38, 26, 18, 0.15);
+}
+[data-theme='light'] .lead-bot__input:focus {
+  border-color: rgba(255, 107, 53, 0.65);
+  background: #FFFDF8;
+}
+
+.lead-bot__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lead-bot__chip {
+  padding: 7px 11px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--text-body);
+  background: rgba(255, 240, 220, 0.05);
+  border: 1px solid rgba(255, 240, 220, 0.12);
+  border-radius: 9999px;
+  transition: border-color 180ms, background 180ms, color 180ms, transform 180ms;
+}
+.lead-bot__chip:hover {
+  border-color: rgba(255, 143, 92, 0.5);
+  background: rgba(255, 143, 92, 0.10);
+  color: var(--text-strong);
+  transform: translateY(-1px);
+}
+.lead-bot__chip[data-selected='true'] {
+  border-color: #FF8F5C;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.22), rgba(244, 162, 97, 0.18));
+  color: #FFE1B0;
+}
+[data-theme='light'] .lead-bot__chip {
+  background: rgba(255, 253, 248, 0.9);
+  border-color: rgba(38, 26, 18, 0.12);
+}
+[data-theme='light'] .lead-bot__chip[data-selected='true'] {
+  border-color: #FF6B35;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.18), rgba(244, 162, 97, 0.14));
+  color: #7A2B0E;
+}
+
+.lead-bot__error {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: #FFB07A;
+}
+[data-theme='light'] .lead-bot__error { color: #C4441A; }
+
+.lead-bot__captcha {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.lead-bot__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px 14px;
+  border-top: 1px solid rgba(255, 240, 220, 0.06);
+}
+[data-theme='light'] .lead-bot__foot { border-top-color: rgba(38, 26, 18, 0.06); }
+.lead-bot__progress { display: flex; gap: 5px; align-items: center; }
+.lead-bot__progress-dot {
+  width: 6px; height: 6px; border-radius: 9999px;
+  background: rgba(255, 240, 220, 0.18);
+  transition: background 220ms, transform 220ms;
+}
+.lead-bot__progress-dot[data-state='done']   { background: #FF8F5C; }
+.lead-bot__progress-dot[data-state='active'] { background: #FFE1B0; transform: scale(1.35); box-shadow: 0 0 8px rgba(255, 176, 122, 0.7); }
+[data-theme='light'] .lead-bot__progress-dot { background: rgba(38, 26, 18, 0.18); }
+[data-theme='light'] .lead-bot__progress-dot[data-state='done']   { background: #FF6B35; }
+[data-theme='light'] .lead-bot__progress-dot[data-state='active'] { background: #FF6B35; box-shadow: 0 0 8px rgba(255, 107, 53, 0.55); }
+
+.lead-bot__send {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #FFF6E9;
+  background: linear-gradient(135deg, #FF6B35, #FF8F5C);
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px -4px rgba(255, 107, 53, 0.55),
+              inset 0 1px 0 0 rgba(255, 240, 220, 0.35);
+  transition: transform 180ms var(--ease-spring), box-shadow 180ms var(--ease-out);
+}
+.lead-bot__send:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -4px rgba(255, 107, 53, 0.7),
+              inset 0 1px 0 0 rgba(255, 240, 220, 0.45);
+}
+
+/* ── Consent gate (shown before final submit if cookies not accepted) ── */
+.lead-bot__consent { display: flex; flex-direction: column; gap: 6px; }
+
+/* ── Done state + confetti ── */
+.lead-bot__done { position: relative; text-align: center; padding: 8px 0 4px; }
+.lead-bot__done-sub {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+.lead-bot__done-actions {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+.lead-bot__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: #FFF6E9;
+  background: linear-gradient(135deg, #FF6B35, #FF8F5C);
+  border-radius: 9999px;
+  box-shadow: 0 6px 18px -6px rgba(255, 107, 53, 0.6),
+              inset 0 1px 0 0 rgba(255, 240, 220, 0.35);
+  transition: transform 180ms var(--ease-spring), box-shadow 180ms var(--ease-out);
+}
+.lead-bot__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px -6px rgba(255, 107, 53, 0.75),
+              inset 0 1px 0 0 rgba(255, 240, 220, 0.45);
+}
+.lead-bot__cta--ghost {
+  color: var(--text-body);
+  background: transparent;
+  border: 1px solid rgba(255, 240, 220, 0.16);
+  box-shadow: none;
+}
+.lead-bot__cta--ghost:hover {
+  color: var(--text-strong);
+  border-color: rgba(255, 143, 92, 0.5);
+  background: rgba(255, 143, 92, 0.08);
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+[data-theme='light'] .lead-bot__cta--ghost {
+  border-color: rgba(38, 26, 18, 0.18);
+}
+[data-theme='light'] .lead-bot__cta--ghost:hover {
+  border-color: rgba(255, 107, 53, 0.5);
+  background: rgba(255, 107, 53, 0.08);
+}
+.lead-bot__confetti {
+  position: absolute;
+  top: 0; left: 50%;
+  width: 0; height: 0;
+  pointer-events: none;
+}
+.lead-bot__particle {
+  position: absolute;
+  left: 0; top: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 2px;
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  animation: lb-confetti 1400ms var(--ease-out) var(--delay) forwards;
+}
+.lead-bot__particle[data-shape='1'] { border-radius: 9999px; }
+.lead-bot__particle[data-shape='2'] { height: calc(var(--size) * 0.4); }
+@keyframes lb-confetti {
+  0%   { transform: translate(-50%, -50%) scale(0.4) rotate(0);              opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 80px)) scale(1) rotate(var(--spin)); opacity: 0; }
+}
+
+/* ── Robo avatar animation ── */
+.lead-bot-avatar { width: 100%; height: 100%; display: block; }
+.lb-body     { animation: lb-body-bob 3s ease-in-out infinite; transform-origin: 40px 45px; }
+.lb-antenna  { animation: lb-antenna-bob 3s ease-in-out infinite; transform-origin: 40px 18px; }
+.lb-antenna-tip { animation: lb-antenna-pulse 1.4s ease-in-out infinite; transform-origin: 40px 9px; }
+.lb-eye       { animation: lb-blink 4.4s ease-in-out infinite; transform-origin: center; }
+.lb-eye-arc   { opacity: 0; transition: opacity 260ms var(--ease-out); }
+.lb-mouth     { animation: lb-mouth-idle 3.2s ease-in-out infinite; transform-origin: 40px 46.8px; }
+.lb-glow      { animation: lb-glow-pulse 3s ease-in-out infinite; transform-origin: 40px 42px; }
+.lb-chest-dot--a { animation: lb-chest 1.6s ease-in-out infinite; }
+.lb-chest-dot--b { animation: lb-chest 1.6s ease-in-out 0.2s infinite; }
+.lb-chest-dot--c { animation: lb-chest 1.6s ease-in-out 0.4s infinite; }
+/* Pivot each arm at its SHOULDER (edge nearest the body). fill-box
+   remaps % to the group's own bbox, so 100%/0% = right/left edge. */
+.lb-arm        { transform-box: fill-box; }
+.lb-arm--l     { transform-origin: 100% 50%; }
+.lb-arm--r     { transform-origin: 0% 50%; }
+
+/* Mood: wave — right arm waves */
+.lead-bot-avatar[data-mood='wave'] .lb-arm--r {
+  animation: lb-wave 1.6s ease-in-out infinite;
+}
+/* Mood: talk — mouth speaks faster */
+.lead-bot-avatar[data-mood='talk'] .lb-mouth {
+  animation: lb-mouth-talk 0.9s ease-in-out infinite;
+}
+/* Mood: celebrate — arms up, eyes turn into happy arcs */
+.lead-bot-avatar[data-mood='celebrate'] .lb-arm--l {
+  animation: lb-cheer-l 1.4s ease-in-out infinite;
+}
+.lead-bot-avatar[data-mood='celebrate'] .lb-arm--r {
+  animation: lb-cheer-r 1.4s ease-in-out infinite;
+}
+.lead-bot-avatar[data-mood='celebrate'] .lb-eye     { opacity: 0; }
+.lead-bot-avatar[data-mood='celebrate'] .lb-eye-arc { opacity: 1; }
+.lead-bot-avatar[data-mood='celebrate'] .lb-glow    { animation: lb-glow-cheer 1.2s ease-in-out infinite; }
+
+@keyframes lb-body-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-1.5px); }
+}
+@keyframes lb-antenna-bob {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+@keyframes lb-antenna-pulse {
+  0%, 100% { r: 2.6; fill: #FFB07A; }
+  50%      { r: 3.4; fill: #FFE1B0; }
+}
+@keyframes lb-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.1); }
+}
+@keyframes lb-mouth-idle {
+  0%, 100% { transform: scaleX(1); }
+  50%      { transform: scaleX(0.85); }
+}
+@keyframes lb-mouth-talk {
+  0%, 100% { transform: scaleX(0.6) scaleY(1); }
+  25%      { transform: scaleX(1)   scaleY(1.6); }
+  50%      { transform: scaleX(0.8) scaleY(1); }
+  75%      { transform: scaleX(1)   scaleY(1.8); }
+}
+@keyframes lb-glow-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%      { opacity: 0.9; transform: scale(1.05); }
+}
+@keyframes lb-glow-cheer {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.12); }
+}
+@keyframes lb-chest {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+@keyframes lb-wave {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-38deg); }
+  50%      { transform: rotate(-15deg); }
+  75%      { transform: rotate(-38deg); }
+}
+@keyframes lb-cheer-l {
+  0%, 100% { transform: rotate(0); }
+  50%      { transform: rotate(-70deg); }
+}
+@keyframes lb-cheer-r {
+  0%, 100% { transform: rotate(0); }
+  50%      { transform: rotate(70deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-body, .lb-antenna, .lb-antenna-tip, .lb-eye, .lb-mouth,
+  .lb-glow, .lb-chest-dot--a, .lb-chest-dot--b, .lb-chest-dot--c,
+  .lb-arm { animation: none !important; }
+  .lead-bot__particle { animation-duration: 300ms !important; }
+  .lead-bot__fab-badge { animation: none !important; }
+}
+
+/* LeadBot — mobile scale-down. On phones the desktop sizing (76px FAB,
+   a 360px-wide panel) reads as taking over the corner of the screen.
+   Placed after every base .lead-bot* rule above so these overrides win
+   the cascade at equal specificity, not just by relying on source
+   order within a single earlier block. */
+@media (max-width: 640px) {
+  .lead-bot__fab--large { width: 58px; height: 58px; }
+  .lead-bot__fab--small { width: 44px; height: 44px; }
+  .lead-bot__fab-badge { width: 16px; height: 16px; }
+  .lead-bot__fab-badge--soft { width: 13px; height: 13px; }
+
+  .lead-bot__teaser {
+    max-width: 210px;
+    padding: 7px 9px 7px 12px;
+    font-size: 11.5px;
+  }
+
+  .lead-bot__panel { width: min(300px, calc(100vw - 32px)); border-radius: 16px; }
+  .lead-bot__head { padding: 10px 10px 10px 12px; gap: 8px; }
+  .lead-bot__head-avatar { width: 36px; height: 36px; }
+  .lead-bot__head-name { font-size: 13px; }
+  .lead-bot__head-sub { font-size: 10.5px; }
+  .lead-bot__close { width: 24px; height: 24px; }
+
+  .lead-bot__body { padding: 12px 12px 10px; min-height: 105px; gap: 10px; }
+  .lead-bot__msg { font-size: 12.5px; }
+  .lead-bot__msg--done { font-size: 14px; }
+
+  .lead-bot__input { padding: 9px 10px; font-size: 12.5px; }
+  .lead-bot__chip { padding: 6px 9px; font-size: 11.5px; }
+
+  .lead-bot__foot { padding: 8px 12px 12px; }
+}
+
+/* ─── Lakspire wordmark — theme-aware gold gradient text ──────
+   Serif LAKSPIRE letters get a gold-metallic gradient fill next
+   to the client-supplied logo image. Deep amber gradient on light
+   theme so it reads clearly against cream. */
+.lakspire-wordmark {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-feature-settings: 'ss01', 'cv01';
+  background: linear-gradient(135deg, #F5D28A 0%, #C8963A 55%, #8B6423 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+[data-theme='light'] .lakspire-wordmark {
+  background: linear-gradient(135deg, #7A3E10 0%, #5A2E0A 55%, #331A05 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ─── Brand mark — zoomed LS from the client-supplied logo ────
+   The raw logo is LS mark + wordmark stacked. Rounded avatars
+   crop the wordmark out but the LS lands too small. We scale
+   the image inside the mask so the LS fills the circle. */
+.lakspire-mark {
+  background: #0B0805;
+  box-shadow: inset 0 1px 0 0 rgba(255, 220, 170, 0.14),
+              0 2px 10px -4px rgba(0, 0, 0, 0.4);
+}
+.lakspire-mark__img {
+  object-fit: cover;
+  object-position: center 32%;
+  transform: scale(2.15);
+  transform-origin: center 32%;
+}
+[data-theme='light'] .lakspire-mark {
+  background: #0F0906;
+  box-shadow: inset 0 1px 0 0 rgba(255, 220, 170, 0.2),
+              0 2px 12px -4px rgba(120, 60, 20, 0.22);
+}
+
+/* ─── Workflow background pattern (animated) ────────────────── */
+.workflow-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+}
+
+.workflow-bg svg { width: 100%; height: 100%; }
+
+@keyframes flow-dash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -200; }
+}
+
+.workflow-bg .flow-path {
+  stroke-dasharray: 8 12;
+  animation: flow-dash 12s linear infinite;
+}
+
+@keyframes drift-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(30px, -20px, 0); }
+}
+
+.orb-drift { animation: drift-slow 22s ease-in-out infinite; will-change: transform; }
+
+/* ─── Motion primitive keyframes ───────────────────────────── */
+
+/* PulseDot outer ring */
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  70%  { transform: scale(2.4); opacity: 0;   }
+  100% { transform: scale(2.4); opacity: 0;   }
+}
+.pulse-dot-ring {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pulse-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* FlowingLine — dash marches along the path */
+@keyframes flow-march {
+  from { stroke-dashoffset: 0;    }
+  to   { stroke-dashoffset: -160; }
+}
+.flowing-line {
+  animation-name: flow-march;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: stroke-dashoffset;
+}
+
+/* Waveform bar bounce */
+@keyframes wave-bounce {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+  50%      { transform: scaleY(1);    opacity: 1;    }
+}
+.waveform-bar {
+  animation: wave-bounce 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  will-change: transform, opacity;
+}
+
+/* Peak bar pulse for analytics chart */
+@keyframes bar-peak-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(255, 107, 53, 0.5); }
+  50%      { box-shadow: 0 0 18px rgba(255, 107, 53, 0.9); }
+}
+.bar-peak-pulse { animation: bar-peak-pulse 2s ease-in-out infinite; }
+
+/* Architecture-diagram activity animations */
+@keyframes arch-dot-ping {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  70%  { transform: scale(2.4); opacity: 0;   }
+  100% { transform: scale(2.4); opacity: 0;   }
+}
+.arch-dot-ring {
+  animation: arch-dot-ping 2.4s ease-out infinite;
+}
+@keyframes arch-tick {
+  0%, 20% { opacity: 0.15; transform: scaleX(1);   }
+  40%     { opacity: 0.9;  transform: scaleX(1.15); }
+  60%     { opacity: 0.4;  transform: scaleX(1);    }
+  100%    { opacity: 0.15; transform: scaleX(1);    }
+}
+.arch-tick {
+  animation: arch-tick 2.4s ease-in-out infinite;
+  transform-origin: left center;
+}
+@keyframes arch-sweep {
+  0%, 100% { transform: translateX(-100%); opacity: 0;    }
+  50%      { transform: translateX(100%);  opacity: 0.65; }
+}
+.arch-sweep {
+  animation: arch-sweep 4.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* NetworkNode rings — two-phase radar ping */
+@keyframes node-ring-out {
+  0%   { transform: scale(1);   opacity: 0.4; }
+  100% { transform: scale(3.2); opacity: 0;   }
+}
+.node-ring-outer {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: node-ring-out 3.2s ease-out infinite;
+  will-change: transform, opacity;
+}
+.node-ring-inner {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: node-ring-out 3.2s ease-out infinite;
+  animation-delay: 0.6s;
+  will-change: transform, opacity;
+}
+
+/* ─── Section divider — warm gradient ──────────────────────── */
+.gradient-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(233, 196, 106, 0.35) 20%,
+    rgba(255, 107, 53, 0.45) 50%,
+    rgba(244, 162, 97, 0.35) 80%,
+    transparent 100%
+  );
+}
+
+/* ─── Hero ambient — warm ember glow ───────────────────────── */
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 0%, rgba(255, 107, 53, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 80% 10%, rgba(244, 162, 97, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 60% 80%, rgba(233, 196, 106, 0.06) 0%, transparent 50%);
+}
+
+/* Hero cursor halo — soft warm blob that follows the pointer within
+   the hero. Sits above the SVG detector field so it can lift the
+   heading text as the visitor moves through it. */
+.hero-cursor-halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    280px circle at var(--hx, 50%) var(--hy, 50%),
+    rgba(255, 143, 92, 0.18) 0%,
+    rgba(244, 162, 97, 0.08) 30%,
+    transparent 60%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: background;
+}
+[data-theme='light'] .hero-cursor-halo {
+  /* Brighter, more saturated ember in light mode — the halo needs to
+     read stronger than the dark-mode version because ember on cream
+     has less perceived glow than ember on near-black. */
+  background: radial-gradient(
+    320px circle at var(--hx, 50%) var(--hy, 50%),
+    rgba(224, 82, 32, 0.45) 0%,
+    rgba(255, 107, 53, 0.24) 25%,
+    rgba(255, 143, 92, 0.10) 50%,
+    transparent 68%
+  );
+  mix-blend-mode: multiply;
+}
+
+/* Reticle ring brightness — the ember crosshair that follows the
+   cursor. In light mode the base opacities (0.45 / 0.4) read dim
+   against cream, so we punch them up to full ember + add a warm
+   drop-shadow for glow. */
+.hero-reticle circle,
+.hero-reticle line { transition: opacity 240ms ease; }
+[data-theme='light'] .hero-reticle circle,
+[data-theme='light'] .hero-reticle line {
+  opacity: 0.95 !important;
+  filter: drop-shadow(0 0 4px rgba(224, 82, 32, 0.7));
+}
+
+/* Section headings — sit below where the navbar floats so scroll
+   jumps and heading-in transitions never collide with the pills. */
+h2, h3 { scroll-margin-top: 96px; }
+[data-scroll-anchor] { scroll-margin-top: 96px; }
+
+/* Heading entry blur — a section heading lightly blurs and lifts
+   when entering the top-of-viewport "nav zone", so it feels like
+   it emerges from under the navbar rather than getting sliced.
+   Wire this class on section h2 elements. */
+@keyframes heading-emerge {
+  0%   { filter: blur(6px); opacity: 0; transform: translateY(14px); }
+  100% { filter: blur(0);   opacity: 1; transform: translateY(0);    }
+}
+.heading-emerge {
+  animation: heading-emerge 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scroll-jump indicator (fixed bottom-right glass pill). Two states:
+   .scroll-jump-down (arrow down, near top / mid) and .scroll-jump-up
+   (arrow up, near page bottom). Sits above content, small radius,
+   translucent glass like the navbar pills. */
+.scroll-jump {
+  position: fixed;
+  right: clamp(14px, 2.5vw, 28px);
+  bottom: clamp(20px, 3vw, 32px);
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-strong);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.4),
+              inset 0 1px 0 0 var(--highlight-top);
+  cursor: pointer;
+  transition:
+    transform 260ms var(--ease-out),
+    box-shadow 260ms var(--ease-out),
+    background-color 260ms var(--ease-out),
+    border-color 260ms var(--ease-out),
+    opacity 260ms var(--ease-out);
+  will-change: transform, opacity;
+}
+.scroll-jump::before {
+  /* soft outer aura that surrounds the pill — subtle warm bloom */
+  content: '';
+  position: absolute;
+  inset: -18px;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(255, 143, 92, 0.22) 0%, transparent 70%);
+  filter: blur(6px);
+  z-index: -1;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.scroll-jump:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.85) 0%, rgba(255, 143, 92, 0.85) 100%);
+  border-color: rgba(255, 143, 92, 0.6);
+  color: #FFFFFF;
+  box-shadow:
+    0 14px 34px -10px rgba(255, 107, 53, 0.55),
+    inset 0 1px 0 0 rgba(255, 240, 220, 0.4);
+}
+.scroll-jump:active { transform: translateY(-1px) scale(0.96); }
+.scroll-jump svg { transition: transform 320ms var(--ease-out); }
+.scroll-jump.is-up svg { transform: rotate(180deg); }
+[data-theme='light'] .scroll-jump {
+  box-shadow: 0 10px 30px -12px rgba(120, 60, 20, 0.28),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+[data-theme='light'] .scroll-jump::before {
+  background: radial-gradient(closest-side, rgba(224, 82, 32, 0.28) 0%, transparent 70%);
+}
+[data-theme='light'] .scroll-jump:hover {
+  box-shadow:
+    0 14px 34px -10px rgba(224, 82, 32, 0.55),
+    inset 0 1px 0 0 rgba(255, 240, 220, 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .heading-emerge { animation: none !important; }
+  .scroll-jump { transition: none !important; }
+}
+
+.text-gradient-primary {
+  background: linear-gradient(135deg, #FAF5EE 0%, #FABD6C 60%, #FF8F5C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Footer wordmark watermark — must be visible on the dark footer
+   AND scale edge-to-edge on every device width. The old rule used
+   `clamp(4rem, 15vw, 12rem)` which capped small phones at 64px and
+   left the wordmark tiny and centred. Using pure viewport width
+   with a display-font kerning ratio means the letters always land
+   ~2% inside each edge. Kept subtle by lowering opacity, not by
+   painting it in near-invisible border-glass tokens. */
+.footer-watermark {
+  font-family: var(--font-display), system-ui, sans-serif;
+  /* "Lakspire" is 8 chars. At tracking -0.05em on the display font,
+     roughly 0.52em per char ⇒ 8 × 0.52 = 4.16em wide. Solve for
+     font-size so width ≈ 96vw: font-size ≈ 96vw / 4.16 ≈ 23vw. */
+  font-size: 23vw;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: rgba(255, 220, 170, 0.10);
+  background: linear-gradient(180deg,
+    rgba(255, 200, 140, 0.14) 0%,
+    rgba(224, 82, 32, 0.10) 60%,
+    rgba(224, 82, 32, 0.04) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+[data-theme='light'] .footer-watermark {
+  /* Light theme footer is still dark (per themed-footer rules) so
+     the ember gradient reads warmer here — same treatment. */
+  color: rgba(255, 210, 160, 0.14);
+  background: linear-gradient(180deg,
+    rgba(255, 200, 140, 0.20) 0%,
+    rgba(224, 82, 32, 0.14) 60%,
+    rgba(224, 82, 32, 0.06) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero eyebrow — theme-aware ember gradient. Reads clearly on both
+   the dark ink background and the cream light theme. */
+.hero-eyebrow {
+  background: linear-gradient(90deg, #FFB86A, #FF6B35);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+[data-theme='light'] .hero-eyebrow {
+  background: linear-gradient(90deg, #A83812, #5C260A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+[data-theme='light'] .text-gradient-primary {
+  background: linear-gradient(135deg, #1A130E 0%, #E05220 55%, #FF6B35 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-ember {
+  background: linear-gradient(90deg, #FF6B35 0%, #F4A261 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Editorial italic accent — for hero moments */
+.editorial {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* Section ambient light */
+.section-glow-left  { background: radial-gradient(ellipse 60% 50% at -10% 50%, rgba(255, 107, 53, 0.08) 0%, transparent 60%); }
+.section-glow-right { background: radial-gradient(ellipse 60% 50% at 110% 50%, rgba(244, 162, 97, 0.07) 0%, transparent 60%); }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid rgba(255, 107, 53, 0.8);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cursor-spotlight { display: none; }
+  .flow-path { animation: none !important; }
+  .orb-drift { animation: none !important; }
+  .pulse-dot-ring,
+  .flowing-line,
+  .waveform-bar,
+  .node-ring-outer,
+  .node-ring-inner,
+  .arch-dot-ring,
+  .arch-tick,
+  .arch-sweep,
+  .bar-peak-pulse { animation: none !important; }
+}
+
+/* Heading defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-weight: 400;
+}
+
+/* Container utility */
+.container-pad {
+  padding-left: clamp(1.25rem, 0.75rem + 2.5vw, 2rem);
+  padding-right: clamp(1.25rem, 0.75rem + 2.5vw, 2rem);
+}
+
+/* Elevated card — double-bezel premium (used sparingly) */
+.card-bezel {
+  padding: 6px;
+  background: linear-gradient(135deg, rgba(255, 240, 220, 0.04), rgba(255, 240, 220, 0.01));
+  border: 1px solid rgba(255, 240, 220, 0.06);
+  border-radius: 20px;
+}
+.card-bezel > .inner {
+  background: #14100D;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 0 rgba(255, 240, 220, 0.04);
+}
+
+/* ─── Contact form surfaces (theme-aware) ──────────────────────
+   Panel wraps the form; fields sit inside. Dark: translucent
+   warm-dark gradient. Light: warm cream with a soft ember drop
+   so the form reads as its own lifted card on the page. Field
+   backgrounds pick up their own theme token so `bg-transparent`
+   never leaves inputs blending into the panel — critical in
+   light mode where transparent = flat cream. */
+.contact-panel {
+  border-radius: 1.5rem;
+  background: linear-gradient(160deg, rgba(28, 23, 19, 0.55) 0%, rgba(20, 16, 13, 0.35) 100%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    0 22px 60px -18px rgba(255, 107, 53, 0.35),
+    inset 0 1px 0 0 var(--highlight-top);
+}
+[data-theme='light'] .contact-panel {
+  background: linear-gradient(160deg, rgba(255, 253, 248, 0.96) 0%, rgba(248, 241, 230, 0.92) 100%);
+  border: 1px solid var(--border-glass-strong);
+  box-shadow:
+    0 22px 50px -20px rgba(224, 82, 32, 0.28),
+    0 40px 90px -30px rgba(255, 143, 92, 0.20),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+.contact-field {
+  background: rgba(255, 240, 220, 0.02);
+  color: rgba(250, 245, 238, 0.92);
+}
+.contact-field::placeholder {
+  color: rgba(250, 245, 238, 0.32);
+}
+.contact-field:focus {
+  background: rgba(255, 240, 220, 0.04);
+}
+[data-theme='light'] .contact-field {
+  background: rgba(255, 253, 248, 0.85);
+  color: rgba(26, 19, 14, 0.92);
+}
+[data-theme='light'] .contact-field::placeholder {
+  color: rgba(38, 26, 18, 0.36);
+}
+[data-theme='light'] .contact-field:focus {
+  background: rgba(255, 255, 255, 0.98);
+}
+/* File-input surface — same story: transparent looks flat on cream */
+.contact-file-shell {
+  background: rgba(255, 240, 220, 0.02);
+}
+[data-theme='light'] .contact-file-shell {
+  background: rgba(255, 253, 248, 0.75);
+}
+/* Direct-line card — theme-aware surface so it doesn't disappear on
+   cream. Fully opaque backing so the ClayFrame's ember shadow above
+   never bleeds through into the card. */
+.contact-direct-card {
+  background: linear-gradient(160deg, rgba(28, 22, 17, 0.96) 0%, rgba(20, 15, 11, 0.98) 100%);
+  border: 1px solid var(--border-glass-strong);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5);
+}
+[data-theme='light'] .contact-direct-card {
+  background: linear-gradient(160deg, #FFFDF8 0%, #F8F1E6 100%);
+  border: 1px solid var(--border-glass-strong);
+  box-shadow: 0 14px 32px -18px rgba(224, 82, 32, 0.22);
+}
+
+/* ─── Cookie consent — bottom-centre chip (non-blocking) ─────── */
+.cookie-consent {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 55;
+  max-width: min(92vw, 640px);
+  animation: cookie-slide-up 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cookie-consent[data-open='true'] {
+  max-width: min(94vw, 560px);
+}
+@keyframes cookie-slide-up {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+.cookie-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-panel-strong) 88%, transparent);
+  border: 1px solid var(--border-glass-strong);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.35),
+              inset 0 1px 0 0 var(--highlight-top);
+}
+.cookie-chip__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255,107,53,0.16), rgba(233,196,106,0.12));
+  color: var(--color-gold, #E9C46A);
+}
+.cookie-chip__label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-body);
+  max-width: 360px;
+}
+.cookie-gear,
+.cookie-btn {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass);
+  transition: color 200ms var(--ease-out),
+              background-color 200ms var(--ease-out),
+              border-color 200ms var(--ease-out),
+              transform 160ms var(--ease-out);
+}
+.cookie-gear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  color: var(--text-muted);
+}
+.cookie-gear:hover {
+  color: var(--text-strong);
+  border-color: var(--border-glass-strong);
+  background: color-mix(in srgb, var(--card-surface) 60%, transparent);
+}
+.cookie-btn {
+  padding: 8px 14px;
+  font-weight: 500;
+}
+.cookie-btn--primary {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8F5C 100%);
+  border-color: rgba(255, 143, 92, 0.5);
+  box-shadow: 0 6px 16px -6px rgba(255, 107, 53, 0.45);
+}
+.cookie-btn--primary:hover { transform: translateY(-1px); }
+.cookie-btn--ghost {
+  color: var(--text-body);
+  background: color-mix(in srgb, var(--card-surface) 60%, transparent);
+}
+.cookie-btn--ghost:hover {
+  color: var(--text-strong);
+  border-color: var(--border-glass-strong);
+}
+
+/* ─── Preferences panel ─── */
+.cookie-panel {
+  padding: 18px 20px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--bg-panel-strong) 94%, transparent);
+  border: 1px solid var(--border-glass-strong);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 22px 60px -20px rgba(0, 0, 0, 0.5),
+              inset 0 1px 0 0 var(--highlight-top);
+}
+.cookie-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--text-strong);
+}
+.cookie-panel__title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.cookie-panel__intro {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.cookie-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+.cookie-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-glass);
+  background: color-mix(in srgb, var(--card-surface) 50%, transparent);
+}
+.cookie-row__name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-strong);
+  letter-spacing: -0.01em;
+}
+.cookie-row__desc {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.cookie-panel__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cookie-link {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+  transition: color 200ms var(--ease-out);
+}
+.cookie-link:hover { color: var(--text-strong); }
+
+/* Toggle switch */
+.cookie-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.cookie-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.cookie-toggle__track {
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card-surface) 80%, transparent);
+  border: 1px solid var(--border-glass-strong);
+  position: relative;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+.cookie-toggle__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--text-body);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 220ms var(--ease-out);
+}
+.cookie-toggle input:checked ~ .cookie-toggle__track {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8F5C 100%);
+  border-color: rgba(255, 143, 92, 0.6);
+}
+.cookie-toggle input:checked ~ .cookie-toggle__track .cookie-toggle__thumb {
+  transform: translateX(14px);
+  background: #FFFFFF;
+}
+.cookie-toggle--locked {
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card-surface) 60%, transparent);
+  border: 1px dashed var(--border-glass-strong);
+  color: var(--text-muted);
+}
+
+/* Small screens — chip stretches full width with 12px side margins
+   and reshapes into a card:
+     row 1: [icon] [copy] [gear]
+     row 2: [reject]        [accept]
+   The desktop animation ends with `translate(-50%, 0)` which stays
+   applied due to `both` fill mode. On mobile we swap to a dedicated
+   animation that lands at `translateY(0)` so the chip doesn't get
+   pushed off the left edge. */
+@keyframes cookie-slide-up-mobile {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 640px) {
+  .cookie-consent {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    transform: translateY(0);
+    max-width: none;
+    animation: cookie-slide-up-mobile 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Bottom row uses flexbox with flex: 1 on both buttons so they
+     always match — a grid `1fr` would inherit content-min widths
+     from the auto tracks above and land uneven. */
+  .cookie-chip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 12px;
+    column-gap: 10px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+  .cookie-chip__icon    { flex: 0 0 auto; order: 1; }
+  .cookie-chip__label   {
+    /* Label takes ALL remaining width in row 1 (icon + gear are the
+       other two items). flex-basis: 100% with flex-shrink lets it
+       shrink when icon+gear are present but always fills whatever
+       is left, forcing both buttons to wrap onto row 2. */
+    flex: 1 1 calc(100% - 34px - 34px - 30px);
+    order: 2;
+    font-size: 12.5px;
+    line-height: 1.4;
+    max-width: none;
+  }
+  .cookie-chip > .cookie-gear {
+    order: 3;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  /* Force the button row onto a new line: give each button flex-basis
+     of ~48% and order them last. Because row 1 fills to viewport
+     width, the buttons wrap together and split the row evenly. */
+  .cookie-chip > .cookie-btn--ghost,
+  .cookie-chip > .cookie-btn--primary {
+    flex: 1 1 40%;
+    height: 40px;
+    border-radius: 10px;
+    padding: 0 12px;
+  }
+  .cookie-chip > .cookie-btn--ghost   { order: 4; }
+  .cookie-chip > .cookie-btn--primary { order: 5; }
+
+  .cookie-panel { padding: 16px; border-radius: 16px; }
+  .cookie-panel__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .cookie-panel__actions > div {
+    justify-content: space-between;
+    display: flex;
+    gap: 8px;
+  }
+  .cookie-panel__actions .cookie-btn { flex: 1 1 0; height: 40px; }
+}
